@@ -17,3 +17,18 @@ The four active GeoPackages were re-opened with GeoPandas. All five layers use E
 - The original entrance file has nine blank station IDs by design. The linked layer carries the same source evidence and review status. Optional OSM tags may be blank, and the complete field inventory is in `field_blank_counts.csv`.
 - The original entrance file, study-area file, walking GeoPackage, and GraphML are byte-for-byte copies from the source ZIP.
 - Source ZIP SHA-256 `908fe7875fcb322cb839ff29b6c8b5593c6975fed6069a7c8d9f1aa23180a78e`.
+
+## Snapped network validation (v2)
+
+GeoPandas and QGIS 3.40.6 opened both layers in `walking_network_snapped.gpkg`. All geometries are valid, nonempty, and in EPSG:32643.
+
+| Layer | Features | Duplicate keys | Exact duplicate records |
+| --- | ---: | ---: | ---: |
+| `walking_nodes` | 11,986 | 0 | 0 |
+| `walking_edges` | 27,324 | 0 | 0 |
+
+- OSMnx and NetworkX reloaded the GraphML. Node IDs, directed edge keys, and component memberships agree with the GeoPackage.
+- Geometry endpoints coincide with the declared graph nodes. The six directed manual connector edges form three reverse pairs. The twelve split-edge records replace six original directed edges.
+- Component 1 expanded from 10,825 to 10,831 nodes. The walking graph has 129 weakly connected components, and all nine entrances are nodes with incoming and outgoing edges in component 1.
+- SHA-256 checks confirm that the original walking GeoPackage, GraphML, entrance layers, station and study-area files, baseline connectivity and gap CSVs, and OSM snapshot retain their input bytes.
+- The station review reproduced the nine assigned distances and flagged E: 80 Feet Road at 100.61 m. The Halasuru snapshot search identified the known entrance and the station marker within 200 m.

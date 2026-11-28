@@ -1,0 +1,3 @@
+osm_ref,search_radius_m,distance_to_halasuru_m,railway,entrance,subway,name,ref,operator,interpretation
+node/6400857552,200,0.00,station,,yes,Halasuru,HLRU,Bangalore Metro Rail Corporation Limited,halasuru_station_marker
+node/3820147040,200,50.15,subway_entrance,,,,,BMRCL,known_metro_entrance

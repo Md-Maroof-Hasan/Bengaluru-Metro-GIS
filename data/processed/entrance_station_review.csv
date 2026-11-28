@@ -1,0 +1,10 @@
+entrance_id,entrance_osm_id,entrance_name,station_id,station_name,distance_to_station_m,nearest_other_station_id,nearest_other_station_distance_m,other_station_within_1_3x_assigned_distance,distance_over_75_m,named_manual_review,review_flag,review_reason
+entrance-node-3369890774,node/3369890774,C: ESI Hospital Side,indiranagar,Indiranagar,36.68,swami-vivekananda-road,1077.23,no,no,no,no,
+entrance-node-3369890781,node/3369890781,A: Raghavendra Swamy Mutt Side,indiranagar,Indiranagar,25.39,swami-vivekananda-road,1086.04,no,no,no,no,
+entrance-node-3370456528,node/3370456528,E: 80 Feet Road,swami-vivekananda-road,Swami Vivekananda Road,100.61,indiranagar,979.29,no,yes,yes,yes,assigned_distance_over_75_m|E_80_Feet_Road_manual_review
+entrance-node-3370456530,node/3370456530,C: 80 Feet Road,swami-vivekananda-road,Swami Vivekananda Road,48.12,indiranagar,1040.07,no,no,no,no,
+entrance-node-3370456537,node/3370456537,A,swami-vivekananda-road,Swami Vivekananda Road,46.25,indiranagar,1046.33,no,no,no,no,
+entrance-node-3820147040,node/3820147040,,halasuru,Halasuru,50.15,indiranagar,1358.81,no,no,no,no,
+entrance-node-9950846471,node/9950846471,B: ESI Hospital Side,indiranagar,Indiranagar,65.85,swami-vivekananda-road,1052.22,no,no,no,no,
+entrance-node-12136946731,node/12136946731,D: 80 Feet Road,swami-vivekananda-road,Swami Vivekananda Road,68.04,indiranagar,1012.09,no,no,no,no,
+entrance-node-12329959736,node/12329959736,B,swami-vivekananda-road,Swami Vivekananda Road,31.19,indiranagar,1110.77,no,no,no,no,

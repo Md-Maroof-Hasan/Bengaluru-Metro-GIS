@@ -4,7 +4,7 @@ The study covers the **Purple Line** at Indiranagar, Halasuru, and Swami Vivekan
 
 ## Open the files in QGIS
 
-Set the project CRS to EPSG:32643 and add the four GeoPackages in this folder. The walking-network file contains two layers. Use `metro_entrances_linked.gpkg` for the new station join and use `station_id` to join entrances to `metro_stations`. The original entrance GeoPackage is preserved at `../original/metro_entrances.gpkg`.
+Set the project CRS to EPSG:32643. Load the study area, station and linked entrance GeoPackages, then load both layers from `walking_network_snapped.gpkg` for the v2 network. Use `metro_entrances_linked.gpkg` for the new station join and use `station_id` to join entrances to `metro_stations`. The GitHub repository preserves the original entrance GeoPackage at `../original/metro_entrances.gpkg`.
 
 | File / layer | Key fields and use |
 | --- | --- |
@@ -19,7 +19,7 @@ Set the project CRS to EPSG:32643 and add the four GeoPackages in this folder. T
 
 Each entrance was assigned to the station with the smallest straight-line distance in EPSG:32643. The linked layer has 3 entrances for Indiranagar, 1 for Halasuru, and 5 for SV Road. Distances range from 25.39 to 100.61 m. The rule sets `approx=yes` above 150 m, so all nine have `approx=no`. **All nine assignments remain proximity estimates and carry `verification_status=needs_review`.** Check the gate locations and station names against OpenStreetMap before using the links. [OpenStreetMap sample area](https://www.openstreetmap.org/#map=16/12.978/77.636)
 
-## Connectivity and known gaps
+## Original connectivity and known gaps
 
 The closest line was selected from all `walking_edges` for each entrance. Equal-distance edges were resolved by sorting `edge_id`, and tied component IDs are recorded. All nine nearest edges lie in **component 1**, the largest weakly connected component with **10,825 nodes**. Six mapped entrance nodes are also present in that component. Three entrance points lie off a walking line. The `on_nearest_edge` flag uses a 0.01 m tolerance.
 
@@ -30,6 +30,32 @@ The closest line was selected from all `walking_edges` for each entrance. Equal-
 | `entrance-node-12329959736` | Swami Vivekananda Road | `14135098899:5519076234:0` | 17.22 m |
 
 Inspect these three gate locations and their pedestrian connections in QGIS and OSM. The gaps are point-to-line distances. An official path, a level change, or restricted access can affect how a gate is reached. The supplied walking network and GraphML are unchanged from the source ZIP.
+
+## Fixes applied
+
+Three entrance points were connected to the closest point on their respective component 1 edges. Each target edge was split in both directions at one shared snap node. Each connector is two directed edges with `source=manual_snap`, `component_id=1`, and a measured `length_m`.
+
+| Entrance ID | Original target edge | Snap node ID | Before gap | After gap |
+| --- | --- | ---: | ---: | ---: |
+| `entrance-node-3820147040` | `12543779126:12543779128:0` | `-1` | 5.74 m | 0.00 m |
+| `entrance-node-3370456537` | `14135098899:3370456534:0` | `-2` | 14.87 m | 0.00 m |
+| `entrance-node-12329959736` | `14135098899:5519076234:0` | `-3` | 17.22 m | 0.00 m |
+
+All nine entrance OSM node IDs are now graph nodes in component 1. The component contains 10,831 nodes after adding three entrance nodes and three synthetic snap nodes. The station IDs remain `indiranagar`, `halasuru`, and `swami-vivekananda-road`.
+
+### New files
+
+- [walking_network_snapped.gpkg](walking_network_snapped.gpkg) contains `walking_nodes` and `walking_edges`. Negative node IDs identify synthetic snap nodes. `parent_edge_id` traces split edges to their originals. The synthetic connectors carry `surface_match=False` for surface-filtered checks.
+- [walking_network_snapped.graphml](walking_network_snapped.graphml) contains the same directed network and preserves the OSM edge IDs on unmoved input segments.
+- [entrance_network_connectivity_snapped.csv](entrance_network_connectivity_snapped.csv) records graph-node membership, component, and nearest-edge distances before and after snapping for all nine entrances.
+- [entrance_station_review.csv](entrance_station_review.csv) lists the assigned and nearest alternative station distances and the review flags for an alternative within 1.3 times the assigned distance, an assigned distance above 75 m, or the named E: 80 Feet Road entrance.
+- [halasuru_osm_entrance_search.csv](halasuru_osm_entrance_search.csv) records the tagged nodes and ways found within 200 m of the station in the supplied snapshot.
+
+### Remaining manual review
+
+- Verify public pedestrian access, gates, and levels along the three geometric connectors before relying on them as walkable links. A zero after-gap shows graph attachment.
+- Check **E: 80 Feet Road** (`node/3370456528`) against station signage or OSM. It is assigned to Swami Vivekananda Road at **100.61 m**, the only distance above 75 m. No alternative falls within 1.3 times its assigned station distance for any of the nine entrances. The existing proximity assignments remain provisional. [OSM entrance node](https://www.openstreetmap.org/node/3370456528)
+- The Halasuru search found the known entrance `node/3820147040` at 50.15 m and the subway station marker `node/6400857552` at 0.00 m. Within 200 m in the 2026-11-27 snapshot, **no additional entrance mapped in OSM**. Check a station plan or field observations for any other public gates. [OSM entrance node](https://www.openstreetmap.org/node/3820147040) · [OSM station marker](https://www.openstreetmap.org/node/6400857552)
 
 ## Reports
 
