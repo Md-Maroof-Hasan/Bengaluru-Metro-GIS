@@ -1,0 +1,10 @@
+entrance_id,entrance_osm_id,station_id,station_name,distance_to_station_m,approx,nearest_edge_id,nearest_edge_osmid,nearest_edge_distance_m,component_id,largest_component_id,largest_component_nodes,off_largest_component,on_nearest_edge,nearest_tied_component_ids,entrance_graph_node_id,entrance_graph_node_component_id,needs_connection_review
+entrance-node-3369890774,node/3369890774,indiranagar,Indiranagar,36.68,no,13111685111:3369890774:0,1426329036,0.00,1,1,10825,no,yes,1,3369890774,1,no
+entrance-node-3369890781,node/3369890781,indiranagar,Indiranagar,25.39,no,11497653022:3369890781:0,1006770038,0.00,1,1,10825,no,yes,1,3369890781,1,no
+entrance-node-3370456528,node/3370456528,swami-vivekananda-road,Swami Vivekananda Road,100.61,no,12136946729:3370456528:0,368769045,0.00,1,1,10825,no,yes,1,3370456528,1,no
+entrance-node-3370456530,node/3370456530,swami-vivekananda-road,Swami Vivekananda Road,48.12,no,12136946728:3370456530:0,1311167133,0.00,1,1,10825,no,yes,1,3370456530,1,no
+entrance-node-3370456537,node/3370456537,swami-vivekananda-road,Swami Vivekananda Road,46.25,no,14135098899:3370456534:0,575099755,14.87,1,1,10825,no,no,1,,,yes
+entrance-node-3820147040,node/3820147040,halasuru,Halasuru,50.15,no,12543779126:12543779128:0,1355380616,5.74,1,1,10825,no,no,1,,,yes
+entrance-node-9950846471,node/9950846471,indiranagar,Indiranagar,65.85,no,11245328368:9950846471:0,1085994693,0.00,1,1,10825,no,yes,1,9950846471,1,no
+entrance-node-12136946731,node/12136946731,swami-vivekananda-road,Swami Vivekananda Road,68.04,no,12136946731:12136946739:0,1311167137,0.00,1,1,10825,no,yes,1,12136946731,1,no
+entrance-node-12329959736,node/12329959736,swami-vivekananda-road,Swami Vivekananda Road,31.19,no,14135098899:5519076234:0,575099755,17.22,1,1,10825,no,no,1,,,yes

@@ -1,0 +1,4 @@
+entrance_id,station_id,review_reason,nearest_edge_id,component_id,nearest_edge_distance_m,largest_component_id,largest_component_edge_id,largest_component_edge_osmid,gap_from_entrance_m,inspection
+entrance-node-3370456537,swami-vivekananda-road,entrance_offset_from_nearest_line,14135098899:3370456534:0,1,14.87,1,14135098899:3370456534:0,575099755,14.87,Check the gate and mapped pedestrian connection in QGIS and OSM.
+entrance-node-3820147040,halasuru,entrance_offset_from_nearest_line,12543779126:12543779128:0,1,5.74,1,12543779126:12543779128:0,1355380616,5.74,Check the gate and mapped pedestrian connection in QGIS and OSM.
+entrance-node-12329959736,swami-vivekananda-road,entrance_offset_from_nearest_line,14135098899:5519076234:0,1,17.22,1,14135098899:5519076234:0,575099755,17.22,Check the gate and mapped pedestrian connection in QGIS and OSM.

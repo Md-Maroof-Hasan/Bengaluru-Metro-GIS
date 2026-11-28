@@ -2,6 +2,10 @@
 
 This is Teammate 1’s module for **GIS-Based Assessment of Bengaluru Metro Last-Mile Accessibility and Population Coverage**. It finds metro station locations and mapped entrances, prepares OpenStreetMap walking links, and exports QGIS layers with a preview map and quality report. The default selection is Indiranagar, Halasuru, and Swami Vivekananda Road, with a 2,000 m buffer around each station.
 
+## Teammate handoff
+
+The validated Purple Line handoff is ready to open in QGIS. It includes four GeoPackages, the walking GraphML, connectivity and gap reports, and the preserved original entrance layer. The nine nearest-station links are provisional and need confirmation before routing. [Open the handoff README](data/processed/README.md) · [Download the handoff ZIP](Bengaluru-Metro-GIS-T1-handoff.zip?raw=true)
+
 ## Install
 
 Use 64-bit Python 3.11 or 3.12. The module was tested with Python 3.12 and OSMnx 2.1.2. Install QGIS separately to view the exported layers. Run the commands below from the `Bengaluru-Metro-GIS` folder.
@@ -34,13 +38,13 @@ For a fresh download using OpenStreetMap Overpass, choose an unused output folde
 python -m src.prepare_data --mode sample --output-root ./results-fresh
 ```
 
-To reproduce the delivered sample from the saved OpenStreetMap snapshot, use this command. It can run offline after installing dependencies.
+To rerun data preparation from the saved OpenStreetMap snapshot, use this command. It can run offline after installing dependencies.
 
 ```bash
 python -m src.prepare_data --mode sample --offline --osm-xml data/raw/downloaded_source_data/osm_bengaluru_2026-11-27.osm.gz --output-root ./results-reproduced
 ```
 
-The default output root is the project directory. A GitHub checkout includes the raw sample snapshot. Run the offline command to generate the QGIS files. The full project archive also includes the prebuilt GIS files. A new output root gives each run its own `data/processed`, `data/raw/downloaded_source_data`, and `outputs` folders. Use `--overwrite` to update those same files after a complete run, and close any GeoPackages open in QGIS if Windows has locked them. An incomplete overwrite attempt keeps the prior GIS files and marks that in the new CSV. The command exits with code 1 if station or walking-network data is incomplete. A first incomplete run saves the available layers and a quality report. Entrance data can be missing in a complete run, with details in the report.
+A GitHub checkout includes the validated handoff and the raw sample snapshot. Use an explicit output root for new preparation runs. A new output root gives each run its own `data/processed`, `data/raw/downloaded_source_data`, and `outputs` folders. Use `--overwrite` to update those same files after a complete run, and close any GeoPackages open in QGIS if Windows has locked them. An incomplete overwrite attempt keeps the prior GIS files and marks that in the new CSV. The command exits with code 1 if station or walking-network data is incomplete. A first incomplete run saves the available layers and a quality report. Entrance data can be missing in a complete run, with details in the report.
 
 ### Local inputs
 
@@ -53,7 +57,9 @@ The default output root is the project directory. A GitHub checkout includes the
 
 Edit [config/settings.yaml](config/settings.yaml). Add one record per station with its display `name`, a unique lower-case `id`, and any known name variants in `aliases`. Keep existing IDs stable so joins continue to work. Adjust `station_search_bbox` in west, south, east, north order if the selected stations span a wider area, and set `buffer_m` for the study boundary. The pipeline joins overlapping buffers into one geometry and preserves separate parts where buffers do not overlap. A wider selection may benefit from a saved extract that covers all the stations and their buffers. You can pass an alternate file with `--config path/to/settings.yaml`.
 
-## Outputs and QGIS handoff
+## Files from a pipeline run
+
+The paths below are relative to the output root for a new run. For the curated teammate handoff, use the [handoff README](data/processed/README.md).
 
 | File | Contents |
 | --- | --- |
@@ -66,7 +72,7 @@ Edit [config/settings.yaml](config/settings.yaml). Add one record per station wi
 | `outputs/data_quality_report.csv` | Counts, source information, run status, and review items |
 
 1. In QGIS, drag the four GeoPackages into the map and select both layers in `walking_network.gpkg`. Set the project CRS to **EPSG:32643 (WGS 84 / UTM zone 43N)**. The station longitude and latitude fields are EPSG:4326.
-2. For the handoff to Teammate 2, share the four GeoPackages, GraphML, and quality report. Use `station_id` to join entrance points to stations. Use confirmed entrance points as walking origins and the station layer as a location reference. The delivered sample needs manual confirmation of the entrance associations for all three stations.
+2. Use `station_id` to join entrance points to stations. Use confirmed entrance points as walking origins and the station layer as a location reference.
 3. Use `walking_edges.length_m` for projected line lengths. The `u`, `v`, and `key` fields identify directed edges and match the GraphML. Opposite directions can share a geometry. Use `component_id` to identify disconnected groups and check bridges, tunnels, and barriers before applying snapping or topology tools. In Python, load the GraphML with `osmnx.io.load_graphml("data/processed/walking_network.graphml")`.
 4. Open the CSV and inspect the `review` and `error` rows. The [quality notes](documentation/data_quality_notes.md) explain how to read them and document what remains to check.
 
