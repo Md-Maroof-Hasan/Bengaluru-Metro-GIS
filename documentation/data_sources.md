@@ -1,0 +1,20 @@
+# Data sources and provenance
+
+## OpenStreetMap
+
+Station and entrance features are read by OSMnx. Live mode queries Overpass for relevant station tags and mapped railway entrances, and requests the pedestrian network with OSMnx’s `network_type="walk"`. The raw successful Overpass responses, when available, are cached under `data/raw/downloaded_source_data/osmnx_cache/`. The report records timestamps provided by new API responses. Cached JSON keeps its own `osm3s.timestamp_osm_base` field. [OpenStreetMap](https://www.openstreetmap.org/) · [Overpass API](https://wiki.openstreetmap.org/wiki/Overpass_API) · [OSMnx 2.1.2 documentation](https://osmnx.readthedocs.io/en/stable/)
+
+The delivered real-data sample uses the public Karnataka PBF from OpenStreetMap France. The PBF was retrieved on **2026-11-28** and its replication snapshot timestamp is **2026-11-27T00:46:35Z**. The delivered `data/raw/downloaded_source_data/osm_bengaluru_2026-11-27.osm.gz` is an OSM XML clip of that PBF. The bounding rectangle is west 77.595°, south 12.943°, east 77.680°, north 13.007°. The clip preserves highway ways with a node in the rectangle, tagged station and entrance features, and their referenced OSM nodes and ways. The snapshot is the source for all four delivered GeoPackages. [Karnataka PBF download](https://download.openstreetmap.fr/extracts/asia/india/karnataka.osm.pbf) · [OpenStreetMap France extracts](https://download.openstreetmap.fr/extracts/)
+
+| Snapshot item | SHA-256 |
+| --- | --- |
+| Delivered Bengaluru OSM XML clip | `56cedf2b5bc8253ce515dfb7f24f2157d7cff1ed45feade423fcc45bfb59dee6` |
+| Upstream Karnataka PBF retrieved for this run | `ad166a6c7b24e863f4c6b230bb6e000563567ed047056ae07f1221752ace8f55` |
+
+The default Overpass live run returned HTTP 502 at its status endpoint in the verification environment. The public snapshot supplied a separate real-data run with local OSMnx parsing. Its geographic coverage is the sample area plus surrounding streets. Use a wider extract or a reachable Overpass instance for expanded station selections.
+
+Data and map © OpenStreetMap contributors. OpenStreetMap data is available under the Open Database License (ODbL). Keep attribution with derived maps and data shared with the team. [OpenStreetMap attribution and license](https://www.openstreetmap.org/copyright)
+
+## OpenCity Bengaluru Metro Stations
+
+Use a KML downloaded from OpenCity as a local station input. The pipeline reads spatial KML layers and matches their names to the configured stations. A selected record, its source feature ID, and original geographic coordinates are retained. Keep the KML and record its download date and resource details when using it. The dataset page and API returned HTTP 403 during verification on 2026-11-28. The sample therefore uses OSM station locations, and the KML reader was tested against a synthetic KML. [OpenCity Bengaluru Metro Stations](https://data.opencity.in/dataset/bengaluru-metro-stations)

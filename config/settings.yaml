@@ -1,0 +1,25 @@
+# Keep IDs stable when changing display names. Add station records here to expand.
+stations:
+  - id: indiranagar
+    name: Indiranagar
+    aliases: [Indira Nagar]
+  - id: halasuru
+    name: Halasuru
+    aliases: [Ulsoor]
+  - id: swami-vivekananda-road
+    name: Swami Vivekananda Road
+    aliases: [Swami Vivekananda Rd, 'S. V. Road', SV Road]
+
+study_area:
+  buffer_m: 2000
+  # West, south, east, north. Bounds for station discovery and plausibility checks.
+  station_search_bbox: [77.38, 12.75, 77.85, 13.20]
+
+quality:
+  duplicate_station_m: 150
+  entrance_association_m: 350
+  entrance_to_walk_m: 75
+
+overpass:
+  url: https://overpass-api.de/api
+  timeout_s: 45

@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+.pytest_cache/
+data/raw/downloaded_source_data/*
+!data/raw/downloaded_source_data/.gitkeep
+!data/raw/downloaded_source_data/osm_bengaluru_2026-11-27.osm.gz
+data/processed/*
+!data/processed/.gitkeep
+outputs/*
+!outputs/.gitkeep
+.metro-prepare.lock/

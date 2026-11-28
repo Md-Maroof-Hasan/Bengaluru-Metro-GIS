@@ -1,0 +1,79 @@
+# Bengaluru Metro GIS data preparation
+
+This is Teammate 1’s module for **GIS-Based Assessment of Bengaluru Metro Last-Mile Accessibility and Population Coverage**. It finds metro station locations and mapped entrances, prepares OpenStreetMap walking links, and exports QGIS layers with a preview map and quality report. The default selection is Indiranagar, Halasuru, and Swami Vivekananda Road, with a 2,000 m buffer around each station.
+
+## Install
+
+Use 64-bit Python 3.11 or 3.12. The module was tested with Python 3.12 and OSMnx 2.1.2. Install QGIS separately to view the exported layers. Run the commands below from the `Bengaluru-Metro-GIS` folder.
+
+**Ubuntu/Linux**
+
+```bash
+# On Ubuntu, install these once if Python or venv is missing.
+sudo apt install python3 python3-venv
+python3 -m venv .venv
+.venv/bin/python -m pip install --upgrade pip
+.venv/bin/python -m pip install -r requirements.txt
+```
+
+**Windows PowerShell**
+
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install --upgrade pip
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+```
+
+In the examples below, use `.venv/bin/python` on Linux or `.\.venv\Scripts\python.exe` on Windows in place of `python`, unless your virtual environment is already active. [Python downloads](https://www.python.org/downloads/) · [QGIS downloads](https://qgis.org/download/)
+
+## Run the sample
+
+For a fresh download using OpenStreetMap Overpass, choose an unused output folder.
+
+```bash
+python -m src.prepare_data --mode sample --output-root ./results-fresh
+```
+
+To reproduce the delivered sample from the saved OpenStreetMap snapshot, use this command. It can run offline after installing dependencies.
+
+```bash
+python -m src.prepare_data --mode sample --offline --osm-xml data/raw/downloaded_source_data/osm_bengaluru_2026-11-27.osm.gz --output-root ./results-reproduced
+```
+
+The default output root is the project directory. A GitHub checkout includes the raw sample snapshot. Run the offline command to generate the QGIS files. The full project archive also includes the prebuilt GIS files. A new output root gives each run its own `data/processed`, `data/raw/downloaded_source_data`, and `outputs` folders. Use `--overwrite` to update those same files after a complete run, and close any GeoPackages open in QGIS if Windows has locked them. An incomplete overwrite attempt keeps the prior GIS files and marks that in the new CSV. The command exits with code 1 if station or walking-network data is incomplete. A first incomplete run saves the available layers and a quality report. Entrance data can be missing in a complete run, with details in the report.
+
+### Local inputs
+
+- For OpenCity, download a KML from its dataset page and pass `--stations-kml path/to/stations.kml`. The pipeline also discovers a file named `bengaluru_metro_stations.kml` in the output root’s `data/raw/downloaded_source_data` folder. A local station GeoPackage or GeoJSON can be supplied with `--stations-file`. Use a `station_name` or `name` column with a known CRS. [OpenCity Bengaluru Metro Stations](https://data.opencity.in/dataset/bengaluru-metro-stations)
+- Use `--osm-xml path/to/extract.osm.gz` for a new OSM extract that covers the whole study area. For a regional `.osm.pbf`, clip and convert it to OSM XML with a tool such as Osmium. Preserve way-node references and tags during clipping. The bundled snapshot covers the sample only. [Osmium Tool documentation](https://osmcode.org/osmium-tool/)
+- Use `--walk-graphml path/to/walk.graphml` to reuse an OSMnx walking graph covering the study area. Use `--entrances-file path/to/entrances.gpkg` for a dedicated layer of mapped entrance points. Add a `station_name` column with the exact configured name for entrances whose association has been confirmed. Use `--stations-layer` or `--entrances-layer` to select a named layer in a GeoPackage.
+- Add `--offline` to disable Overpass. Sources that cannot be read appear in the CSV. If a source is slow or unavailable, use the saved extract or configure another Overpass API base URL in `config/settings.yaml`. [Public Overpass instances](https://wiki.openstreetmap.org/wiki/Overpass_API#Public_Overpass_API_instances)
+
+## Change the station selection
+
+Edit [config/settings.yaml](config/settings.yaml). Add one record per station with its display `name`, a unique lower-case `id`, and any known name variants in `aliases`. Keep existing IDs stable so joins continue to work. Adjust `station_search_bbox` in west, south, east, north order if the selected stations span a wider area, and set `buffer_m` for the study boundary. The pipeline joins overlapping buffers into one geometry and preserves separate parts where buffers do not overlap. A wider selection may benefit from a saved extract that covers all the stations and their buffers. You can pass an alternate file with `--config path/to/settings.yaml`.
+
+## Outputs and QGIS handoff
+
+| File | Contents |
+| --- | --- |
+| `data/processed/study_area.gpkg` | `study_area` multipolygon with the buffer size and station count |
+| `data/processed/metro_stations.gpkg` | `metro_stations` point locations with stable `station_id`, source IDs, and source coordinates |
+| `data/processed/metro_entrances.gpkg` | `metro_entrances` points with mapped entrance IDs, station association status, and nearest eligible edge distance |
+| `data/processed/walking_network.gpkg` | `walking_nodes` points and `walking_edges` directed lines with OSM attributes and `component_id` |
+| `data/processed/walking_network.graphml` | Full directed OSMnx graph with OSM node IDs, edge keys, weights, geometries, and projection |
+| `outputs/station_road_map.png` | Preview with stations, the boundary, walking links, and source-verified entrances when available |
+| `outputs/data_quality_report.csv` | Counts, source information, run status, and review items |
+
+1. In QGIS, drag the four GeoPackages into the map and select both layers in `walking_network.gpkg`. Set the project CRS to **EPSG:32643 (WGS 84 / UTM zone 43N)**. The station longitude and latitude fields are EPSG:4326.
+2. For the handoff to Teammate 2, share the four GeoPackages, GraphML, and quality report. Use `station_id` to join entrance points to stations. Use confirmed entrance points as walking origins and the station layer as a location reference. The delivered sample needs manual confirmation of the entrance associations for all three stations.
+3. Use `walking_edges.length_m` for projected line lengths. The `u`, `v`, and `key` fields identify directed edges and match the GraphML. Opposite directions can share a geometry. Use `component_id` to identify disconnected groups and check bridges, tunnels, and barriers before applying snapping or topology tools. In Python, load the GraphML with `osmnx.io.load_graphml("data/processed/walking_network.graphml")`.
+4. Open the CSV and inspect the `review` and `error` rows. The [quality notes](documentation/data_quality_notes.md) explain how to read them and document what remains to check.
+
+## Data and tests
+
+The delivered sample uses an OpenStreetMap snapshot dated **2026-11-27**, retrieved from OpenStreetMap France on **2026-11-28**. It contains three station locations, nine entrance candidates, 11,980 walking nodes, and 27,312 directed edges. The network contains 129 weakly connected components. The largest has 10,825 nodes. See the [source record](documentation/data_sources.md) for attribution and reproducibility details.
+
+Run the automated tests with `python -m pytest -q`. Their temporary fixtures use synthetic names and coordinates. The delivered Bengaluru layers were also re-imported using GeoPandas and QGIS 3.40, and the GraphML reloaded with OSMnx and NetworkX.
+
+Map and OSM data © OpenStreetMap contributors, available under the Open Database License. [OpenStreetMap attribution and license](https://www.openstreetmap.org/copyright)
