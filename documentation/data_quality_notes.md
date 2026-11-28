@@ -1,0 +1,19 @@
+# Data quality and manual review
+
+Use `outputs/data_quality_report.csv` with the processed layers in QGIS. A `complete` run has a valid location for every requested station and a walking graph for the study area. Review items still apply. A `partial` run could prepare some data and a `blocked` run could not build a study area. A failure during an overwrite attempt can leave the previous GIS files in place, which is recorded as `existing_outputs_retained`.
+
+## Stations and entrances
+
+- Station matching uses case-normalized names and configured aliases. Nearby duplicate matches within 150 m are collapsed. The largest separation among candidates is checked, and more widely separated matches are withheld for manual resolution. When a station is mapped as a footprint, a representative point can be used. Corridor is blank where the source lacks a suitable value or available records disagree.
+- `source_verified` means an explicit entrance tag or a supplied entrance point, a source name that identifies one station, and a location within the 350 m association radius. It describes source evidence and can still benefit from an access check. A `needs_review` point has a blank `station_id` and lists nearby or named candidates. Review public access and the station association against a station plan, recent imagery, or field observations.
+- All nine entrance candidates in the delivered example require association review. Their OSM labels, when present, describe gates or nearby landmarks without naming the station. The preview displays the three station points and any source-verified entrances available in a run. Open the entrance GeoPackage in QGIS to see the nine candidate locations.
+- `nearest_edge_m` measures from the entrance to eligible surface walking-line geometry in EPSG:32643. The check excludes marked bridges, tunnels, indoor or non-ground ways, and conditionally accessible links. A distance above 75 m or a missing eligible edge triggers review. A small distance alone gives no evidence of public access or a connection at the same level. Enable the `walking_edges` layer and locate the reported `nearest_edge_id` to inspect the match.
+
+## Walking network
+
+- The collection retains OSM node topology and marks connected groups with `component_id`. It screens explicit pedestrian restrictions, tagged barriers with explicit restrictions, invalid edge geometries and pedestrian directional tags. Nearby or crossing lines keep their original endpoint IDs. Use `u`, `v`, and `key` when connectivity needs to be reproduced in another tool.
+- The sample has 129 weakly connected components and 477 retained nodes with barrier tags. Style edges by `component_id` and inspect small components near station entrances. Clipping at the study boundary, missing OSM paths, different levels, private access, and mapped dead ends can all affect connectivity. Check uncertain gate and conditional access tags before using the graph for routes.
+- The OSMnx walk filter carries OSM tagging assumptions, including use of separate sidewalks where mapped. The local XML path uses OSMnx XML graph construction and applies a pedestrian tag filter to the resulting links. Both routes rely on mapped access and can have gaps or ambiguous restrictions. OSMnx exports commonly include both directions of a single physical link.
+- The study-area polygon and graph use metres in EPSG:32643, with actual reprojection from source coordinates. For a supplied GraphML, confirm that its data covers the full requested area. Surface, sidewalk, crossing, barrier and related tags may be sparse across the network.
+
+To bring verified entrance locations back into a reproducible run, create a separate point layer with the original locations, a `station_name` column, any existing `entrance_id` or `osm_id`, and the evidence for each decision in an `evidence` column. Pass it via `--entrances-file` and keep the source and review notes with the handoff.
