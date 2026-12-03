@@ -107,6 +107,33 @@ def load_walk_graph(path):
     )
 
 
+def validate_manual_connectors(graph, entrance_nodes):
+    """Check both directions and the street junction of each recorded manual link."""
+    connectors = {}
+    for u, v, tags in graph.edges(data=True):
+        if tags.get("source") == "manual_snap":
+            connectors.setdefault(tags.get("entrance_id"), []).append((u, v, tags))
+    if set(connectors) != set(entrance_nodes):
+        raise ValueError("Manual connector entrance IDs disagree with the snapped connectivity report.")
+
+    for entrance_id, node in entrance_nodes.items():
+        arcs = connectors[entrance_id]
+        outward = next((edge for edge in arcs if edge[0] == node and edge[1] != node), None)
+        if len(arcs) != 2 or outward is None:
+            raise ValueError(f"Manual connector {entrance_id} must have one edge in each direction.")
+        _, junction, forward = outward
+        back = next((tags for u, v, tags in arcs if (u, v) == (junction, node)), None)
+        if (
+            back is None
+            or not forward["geometry"].equals_exact(back["geometry"].reverse(), 0.01)
+            or abs(forward["length_m"] - back["length_m"]) > 0.01
+        ):
+            raise ValueError(f"Manual connector {entrance_id} has inconsistent reverse geometry or length.")
+        for edges in (graph.in_edges(junction, data=True), graph.out_edges(junction, data=True)):
+            if not any(tags.get("source") != "manual_snap" for _, _, tags in edges):
+                raise ValueError(f"Manual connector {entrance_id} lacks a two-way street junction.")
+
+
 def prepare_walk_graph(graph, study_area, report, *, source, osm_xml=False):
     require_projected(study_area, "Study area")
     if not isinstance(graph, nx.MultiDiGraph):

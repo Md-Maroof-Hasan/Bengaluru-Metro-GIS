@@ -92,7 +92,11 @@ def run_analysis(input_dir, results_dir, maps_dir, origin_grid_m=250):
         "network_source": graph.graph.get("source"),
         "manual_connector_edges": sum(attrs.get("source") == MANUAL_CONNECTOR_SOURCE for _, _, attrs in graph.edges(data=True)),
         "origin_grid_m": origin_grid_m, "sample_origins": len(comparison), "sample_routes": len(routes),
-        "unreachable_sample_origins": int(comparison.route_status.eq("unreachable").sum()),
+        "unreachable_selected_entrance_origins": int(comparison.route_status.eq("unreachable").sum()),
+        "unreachable_any_entrance_origins": int(comparison.nearest_walking_status.eq("unreachable").sum()),
+        "alternate_only_origins": int((
+            comparison.route_status.eq("unreachable") & comparison.nearest_walking_status.eq("reachable")
+        ).sum()),
         "warnings": [REVIEW_NOTE, "Reachable roads are line features. The sampled origins are mapped road nodes."],
     }
     results_dir, maps_dir = Path(results_dir), Path(maps_dir)
@@ -122,7 +126,8 @@ def run_analysis(input_dir, results_dir, maps_dir, origin_grid_m=250):
             for artifact in source.iterdir():
                 artifact.replace(destination / artifact.name)
     print(f"Exported {len(comparison)} origin comparisons and {len(routes)} sample routes. "
-          f"{summary['unreachable_sample_origins']} sampled origins lack a route to their closest straight-line entrance.",
+          f"{summary['unreachable_selected_entrance_origins']} lack a route to their closest straight-line "
+          f"entrance and {summary['unreachable_any_entrance_origins']} lack a route to any selected entrance.",
           flush=True)
     print(f"GIS results and tables: {results_dir}\nMaps: {maps_dir}", flush=True)
     return summary

@@ -1,0 +1,7 @@
+threshold_m,gap_type,positive_population_cells,estimated_population,priority_cells,priority_population
+800,euclidean_only,172,50259.65234609,58,44387.54809570
+800,disconnected_component,369,39410.13848184,51,23612.36932993
+800,failed_network_link,355,15936.05205641,14,6128.15774536
+1200,euclidean_only,236,43020.54131493,57,35030.55325317
+1200,disconnected_component,369,39410.13848184,51,23612.36932993
+1200,failed_network_link,355,15936.05205641,14,6128.15774536

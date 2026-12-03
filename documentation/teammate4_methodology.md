@@ -1,0 +1,23 @@
+# Final integrated GIS methodology
+
+## Sources and earlier stages
+
+Teammate 1 used OpenStreetMap to build a directed walking graph and link station entrances. The repository preserves the 27 November 2026 snapshot, gate evidence and provisional connector records. The study area is the union of 2 km buffers around the three sample Purple Line stations. The vector layers and graph use WGS 84 / UTM zone 43N (EPSG:32643). Projection supplies metre distances and square-metre areas.
+
+Teammate 2 calculated distance towards an entrance using multi-source Dijkstra on the reversed graph. A connected weak component ignores directions. Inbound Dijkstra follows the directions that matter to a pedestrian. The walking service areas preserve reachable fractions of directed roads and collapse overlapping lines. The straight-line method dissolves circles around the entrances. The whole-network length counts geometrically identical reciprocal edges with the same endpoints once and keeps distinct parallel lines. The threshold length is the union of the saved reachable line parts, including overlap across stations. Its percentage uses the physical whole-network length. The road-origin percentage uses the 520 sampled road nodes.
+
+Teammate 3 used the European Commission JRC 2025 GHS-POP R2023A V1.0 projection. The native 100 m product contains estimated people per cell. Projected footprint intersections determine the fraction of the source cell falling in the study area. The uniform within-cell assumption allocates the corresponding fraction of estimated people. The pipeline preserves the count raster values. The link model places a representative point inside each clipped cell and accepts the nearest eligible mapped surface-road node within 100 m. Travel cost includes the assumed straight-line offset and the directed network length. [T1 and T2 audit](T1_T2_Final_Audit.md) · [T3 methodology](teammate3_methodology.md) · [Population source](../data/raw/population/)
+
+## Coverage, agreement and circuity
+
+Compare walking accessibility at inclusive thresholds of 800 m and 1,200 m with two proximity estimates. The area-weighted estimate allocates each cell's intersection with the dissolved buffer. The matched estimate uses the same points and study-area population weights as walking. All coverage percentages divide by known study-area population. Combined coverage uses a union or the closest reachable gate. Individual station coverage can overlap.
+
+The 2 × 2 matrices use matched origins where population and the network link are known. A linked origin with no route in the graph is classified as modelled outside the walking threshold. Failed links and missing population have separate records. Both unweighted cells and estimated people are reported. Agreement adds the two matching categories and divides by the evaluated total. Jaccard divides both-accessible by either-accessible. The Euclidean-only share divides Euclidean-only by the known Euclidean-accessible total. Net coverage reduction compares coverage totals across all known population cells. A zero denominator yields a missing metric.
+
+Circuity divides walking distance by direct distance to the **same** entrance. It uses road-origin samples with a valid route to their closest straight-line gate. Route examples are independently rebuilt from original directed edges. The high-circuity flag uses Q3 + 1.5 × IQR. Station route statistics show the median across all routable sample origins to that station and retain a separate nearest-gate cohort median.
+
+## Sensitivity and validation
+
+The connector experiment uses all eight subsets of the three provisional edge pairs. Each scenario retains the original population points, accepted nodes, offsets and destination nodes. Single-removal effects need not be additive because alternative routes can use different connectors. The 50 m, 100 m and 150 m link experiment retains fixed candidates and changes only their acceptance. The edge-link experiment chooses the nearest eligible physical line before checking reachability, breaks equal-distance ties deterministically, and follows the permitted directed remainder from the projected point. Its result still includes an assumed off-network offset.
+
+Validation checks the population counts and geospatial weights, identifier keys, graph, coverage nesting, station overlap, agreement margins, and the non-improvement of shortest paths after edge removal. Geometric and computational checks use the project data. Field observations or independently measured door-to-door routes would be required for a real-world performance assessment. [Validation log](teammate4_validation.md) · [Limitations](final_project_limitations.md)

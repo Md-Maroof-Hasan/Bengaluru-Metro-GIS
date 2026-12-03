@@ -1,0 +1,18 @@
+dataset,records,crs,valid_geometries,invalid_geometries,empty_geometries,missing_geometries,missing_attribute_values,missing_by_field,unique_key,duplicate_key_records
+study area,1,EPSG:32643,1,0,0,0,0,,,
+metro stations,3,EPSG:32643,3,0,0,0,0,,station_id,0.000000000
+mapped entrances,9,EPSG:32643,9,0,0,0,43,source_name=1; source_notes=9; ref=1; access=8; foot=9; level=7; review_reason=8,entrance_id,0.000000000
+walking edges,27324,EPSG:32643,27324,0,0,0,748894,osmid=6; highway=6; name=16880; surface=15196; lanes=24420; lit=25264; sidewalk:left=27242; sidewalk:right=27252; smoothness=23664; maxspeed=26694; width=27056; crossing=26394; footway=21944; access=26180; sidewalk=25886; bridge=26968; layer=26824; foot=26714; sidewalk:both=27254; service=26966; tunnel=27268; covered=27224; incline=27256; ramp=27296; area=27318; junction=27174; indoor=27308; level=27304; wheelchair=27306; parent_edge_id=27312; entrance_id=27318,edge_id,0.000000000
+walking nodes,11986,EPSG:32643,11986,0,0,0,154128,highway=11396; crossing=11672; junction=11981; barrier=11509; railway=11959; ref=11976; level=11982; wheelchair=11954; access=11973; foot=11983; kerb=11783; source=11980; entrance_id=11980,osmid,0.000000000
+population footprints,2313,EPSG:32643,2313,0,0,0,0,,cell_id,0.000000000
+clipped population cells,2313,EPSG:32643,2313,0,0,0,0,,cell_id,0.000000000
+representative population origins,2313,EPSG:32643,2313,0,0,0,5566,node_id=407; component_id=407; network_distance_m=792; nearest_station_id=792; nearest_entrance_id=792; estimated_total_walk_m=792; covered_800m=792; covered_1200m=792,cell_id,0.000000000
+road sample origins,520,EPSG:32643,520,0,0,0,1827,network_m=220; difference_m=220; circuity_ratio=220; nearest_walking_entrance_id=220; nearest_walking_station_id=220; nearest_walking_m=220; feature_review_reason=507,origin_id,0.000000000
+sample routes,3,EPSG:32643,3,0,0,0,0,,"origin_id, entrance_id",0.000000000
+reachable nodes,7473,EPSG:32643,7473,0,0,0,0,,"station_id, threshold_m, node_id",0.000000000
+reachable roads 800 m,3345,EPSG:32643,3345,0,0,0,0,,,
+entrance buffers 800 m,3,EPSG:32643,3,0,0,0,0,,station_id,0.000000000
+classified population 800 m,2313,EPSG:32643,2313,0,0,0,6122,node_id=407; component_id=407; network_distance_m=792; estimated_total_walk_m=792; nearest_station_id=792; nearest_entrance_id=792; covered_800m=792; gap_type=1348,cell_id,0.000000000
+reachable roads 1200 m,5843,EPSG:32643,5843,0,0,0,0,,,
+entrance buffers 1200 m,3,EPSG:32643,3,0,0,0,0,,station_id,0.000000000
+classified population 1200 m,2313,EPSG:32643,2313,0,0,0,6054,node_id=407; component_id=407; network_distance_m=792; estimated_total_walk_m=792; nearest_station_id=792; nearest_entrance_id=792; covered_1200m=792; gap_type=1280,cell_id,0.000000000

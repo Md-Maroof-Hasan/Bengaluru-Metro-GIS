@@ -1,5 +1,5 @@
-station_id,origin_count,reachable_count,unreachable_count,mean_difference_m,median_difference_m,mean_circuity_ratio,median_circuity_ratio,straight_line_within_800m,walking_within_800m,straight_line_within_1200m,walking_within_1200m,entrance_links,connector_access
-all_stations,520,300,220,499.650,355.972,1.453,1.328,139,58,255,99,provisional,unverified
-halasuru,243,128,115,586.460,337.299,1.431,1.317,54,20,103,37,provisional,unverified
-indiranagar,99,80,19,329.722,336.493,1.350,1.313,37,21,60,35,provisional,unverified
-swami-vivekananda-road,178,92,86,526.635,522.289,1.572,1.430,48,17,92,27,provisional,unverified
+station_id,origin_count,reachable_count,unreachable_count,reachable_to_any_entrance_count,unreachable_to_any_entrance_count,alternate_only_count,mean_difference_m,median_difference_m,mean_circuity_ratio,median_circuity_ratio,straight_line_within_800m,walking_within_800m,straight_line_within_1200m,walking_within_1200m,entrance_links,connector_access
+all_stations,520,300,220,300,220,0,499.650,355.972,1.453,1.328,139,58,255,99,provisional,unverified
+halasuru,243,128,115,128,115,0,586.460,337.299,1.431,1.317,54,20,103,37,provisional,unverified
+indiranagar,99,80,19,80,19,0,329.722,336.493,1.350,1.313,37,21,60,35,provisional,unverified
+swami-vivekananda-road,178,92,86,92,86,0,526.635,522.289,1.572,1.430,48,17,92,27,provisional,unverified

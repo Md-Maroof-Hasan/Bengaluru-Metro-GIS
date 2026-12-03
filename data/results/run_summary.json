@@ -15,7 +15,9 @@
   "origin_grid_m": 250,
   "sample_origins": 520,
   "sample_routes": 3,
-  "unreachable_sample_origins": 220,
+  "unreachable_selected_entrance_origins": 220,
+  "unreachable_any_entrance_origins": 220,
+  "alternate_only_origins": 0,
   "warnings": [
     "Entrance-to-station links are provisional. The model includes geometric manual snaps whose physical pedestrian access and levels require verification.",
     "Reachable roads are line features. The sampled origins are mapped road nodes."

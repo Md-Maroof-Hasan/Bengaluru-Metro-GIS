@@ -1,0 +1,20 @@
+{
+  "snapshot_utc": "2026-11-27T00:46:35Z",
+  "gate_node": 3820147040,
+  "gate_tags": {
+    "operator": "BMRCL",
+    "railway": "subway_entrance",
+    "wheelchair": "yes"
+  },
+  "mapped_sidewalk_way": 1355380616,
+  "sidewalk_tags": {
+    "footway": "sidewalk",
+    "highway": "footway"
+  },
+  "connector_length_m": 5.738430653437219,
+  "ends_on_way_m": 3.164773450669265e-11,
+  "archived_ways_referencing_gate": [],
+  "archived_barrier_nodes_within_30_m": [],
+  "archived_barrier_ways_within_30_m": [],
+  "current_access": "unverified"
+}
