@@ -9,3 +9,9 @@ data/processed/*
 outputs/*
 !outputs/.gitkeep
 .metro-prepare.lock/
+
+.ipynb_checkpoints/
+*-journal
+*-shm
+*-wal
+!data/raw/downloaded_source_data/osm_bengaluru_boundary_2026-11-27.osm.gz

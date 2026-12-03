@@ -184,6 +184,6 @@
   "limitations": [
     "Computational checks use the same OSM snapshot.",
     "Current pedestrian access and origin links require independent observation.",
-    "A wider compatible network was unavailable for a boundary experiment."
+    "The separate geographic audit tests wider routing extents with population area and origin links fixed."
   ]
 }

@@ -149,7 +149,7 @@ def write_results(report, destination):
         "validation_checks": len(report["checks"]), "forward_route_scope_checks": len(report["forward_checks"]),
         "limitations": ["Computational checks use the same OSM snapshot.",
                         "Current pedestrian access and origin links require independent observation.",
-                        "A wider compatible network was unavailable for a boundary experiment."],
+                        "The separate geographic audit tests wider routing extents with population area and origin links fixed."],
     }
     (destination / "final_summary.json").write_text(json.dumps(summary, indent=2, allow_nan=False) + "\n")
 
