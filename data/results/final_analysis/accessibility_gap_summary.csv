@@ -1,0 +1,13 @@
+threshold_m,gap,cells,positive_cells,estimated_people
+800,euclidean_only,240,230,56006.642858359
+800,disconnected_component,385,369,39410.138481842
+800,failed_network_link,407,355,15936.052056410
+800,reachable_beyond_threshold,1222,1207,275204.956843017
+800,connector_dependent,111,111,69800.024687052
+800,network_only_review,0,0,0.000000000
+1200,euclidean_only,404,388,58595.925946452
+1200,disconnected_component,385,369,39410.138481842
+1200,failed_network_link,407,355,15936.052056410
+1200,reachable_beyond_threshold,1004,990,195712.978229757
+1200,connector_dependent,196,196,121881.925208330
+1200,network_only_review,0,0,0.000000000

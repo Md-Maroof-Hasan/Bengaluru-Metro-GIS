@@ -1,0 +1,7 @@
+check,result,evidence
+Vector geometry and CRS,pass,17 layers checked; stable feature keys checked where available.
+"Native cell values, areas and totals",pass,2313 known cells checked against exact raster pixels.
+Coverage and overlap,pass,Station and combined values match inherited coverage; native-area recalculation of the dissolved union agrees.
+Agreement matrices,pass,Both margins reconcile with categories and unknowns; all metrics are in range.
+Connector endpoints and monotonicity,pass,All-enabled and all-removed coverage agree with T3; no removal improved any fixed-origin route.
+Forward route and direct-distance examples,pass,"15 origins and 60 scope checks, deterministically selected."
