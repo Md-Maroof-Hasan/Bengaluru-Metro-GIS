@@ -1,0 +1,61 @@
+cell_id,station_id,sample_reason,direct_m,forward_network_m,stored_network_m,reachability,result
+2025-R8_C26-r4008-c6976,all_stations,station distance extremes or high population,44.055679490,58.128750337,58.128750340,reachable,pass
+2025-R8_C26-r4008-c6976,halasuru,station distance extremes or high population,44.055679490,58.128750337,58.128750340,reachable,pass
+2025-R8_C26-r4008-c6976,indiranagar,station distance extremes or high population,1378.243906255,1501.084206266,1501.084206270,reachable,pass
+2025-R8_C26-r4008-c6976,swami-vivekananda-road,station distance extremes or high population,2233.736474848,2424.731366876,2424.731366880,reachable,pass
+2025-R8_C26-r3994-c6964,all_stations,station distance extremes or high population,1669.396550765,2957.784895248,2957.784895250,reachable,pass
+2025-R8_C26-r3994-c6964,halasuru,station distance extremes or high population,1669.396550765,2957.784895248,2957.784895250,reachable,pass
+2025-R8_C26-r3994-c6964,indiranagar,station distance extremes or high population,2627.806298043,3920.983690041,3920.983690040,reachable,pass
+2025-R8_C26-r3994-c6964,swami-vivekananda-road,station distance extremes or high population,3073.712801888,4284.338542004,4284.338542000,reachable,pass
+2025-R8_C26-r4015-c6964,all_stations,station distance extremes or high population,1616.537403199,2020.150506695,2020.150506690,reachable,pass
+2025-R8_C26-r4015-c6964,halasuru,station distance extremes or high population,1616.537403199,2020.150506695,2020.150506690,reachable,pass
+2025-R8_C26-r4015-c6964,indiranagar,station distance extremes or high population,2934.527956504,3437.780208754,3437.780208750,reachable,pass
+2025-R8_C26-r4015-c6964,swami-vivekananda-road,station distance extremes or high population,3805.184157850,4361.427369364,4361.427369360,reachable,pass
+2025-R8_C26-r4005-c6988,all_stations,station distance extremes or high population,20.847561548,13.181128600,13.181128600,reachable,pass
+2025-R8_C26-r4005-c6988,halasuru,station distance extremes or high population,1358.518911953,1467.613445836,1467.613445840,reachable,pass
+2025-R8_C26-r4005-c6988,indiranagar,station distance extremes or high population,20.847561548,13.181128600,13.181128600,reachable,pass
+2025-R8_C26-r4005-c6988,swami-vivekananda-road,station distance extremes or high population,972.512638568,1376.494930570,1376.494930570,reachable,pass
+2025-R8_C26-r4016-c7005,all_stations,station distance extremes or high population,1885.149243777,2561.875560200,2561.875560200,reachable,pass
+2025-R8_C26-r4016-c7005,halasuru,station distance extremes or high population,3110.562487568,3796.433167757,3796.433167760,reachable,pass
+2025-R8_C26-r4016-c7005,indiranagar,station distance extremes or high population,1885.149243777,2561.875560200,2561.875560200,reachable,pass
+2025-R8_C26-r4016-c7005,swami-vivekananda-road,station distance extremes or high population,2043.281079634,2608.353075008,2608.353075010,reachable,pass
+2025-R8_C26-r4025-c6989,all_stations,station distance extremes or high population,1796.990370100,2198.855650961,2198.855650960,reachable,pass
+2025-R8_C26-r4025-c6989,halasuru,station distance extremes or high population,1913.358110001,2226.351211186,2226.351211190,reachable,pass
+2025-R8_C26-r4025-c6989,indiranagar,station distance extremes or high population,1796.990370100,2198.855650961,2198.855650960,reachable,pass
+2025-R8_C26-r4025-c6989,swami-vivekananda-road,station distance extremes or high population,2699.820160782,3387.969304490,3387.969304490,reachable,pass
+2025-R8_C26-r3997-c6992,all_stations,station distance extremes or high population,47.480977862,23.372020599,23.372020600,reachable,pass
+2025-R8_C26-r3997-c6992,halasuru,station distance extremes or high population,2144.710313630,2521.687392084,2521.687392080,reachable,pass
+2025-R8_C26-r3997-c6992,indiranagar,station distance extremes or high population,905.837872737,1455.631220514,1455.631220510,reachable,pass
+2025-R8_C26-r3997-c6992,swami-vivekananda-road,station distance extremes or high population,47.480977862,23.372020599,23.372020600,reachable,pass
+2025-R8_C26-r3988-c6967,all_stations,station distance extremes or high population,1909.786496408,3624.509110481,3624.509110480,reachable,pass
+2025-R8_C26-r3988-c6967,halasuru,station distance extremes or high population,1909.786496408,5480.334293132,5480.334293130,reachable,pass
+2025-R8_C26-r3988-c6967,indiranagar,station distance extremes or high population,2521.892156686,4584.781146857,4584.781146860,reachable,pass
+2025-R8_C26-r3988-c6967,swami-vivekananda-road,station distance extremes or high population,2744.926357375,3624.509110481,3624.509110480,reachable,pass
+2025-R8_C26-r3986-c6972,all_stations,station distance extremes or high population,1966.354588935,3024.833661563,3024.833661560,reachable,pass
+2025-R8_C26-r3986-c6972,halasuru,station distance extremes or high population,1966.354588935,4880.658844214,4880.658844210,reachable,pass
+2025-R8_C26-r3986-c6972,indiranagar,station distance extremes or high population,2225.429742956,3985.105697940,3985.105697940,reachable,pass
+2025-R8_C26-r3986-c6972,swami-vivekananda-road,station distance extremes or high population,2253.929948640,3024.833661563,3024.833661560,reachable,pass
+2025-R8_C26-r4002-c6992,all_stations,closest to 800 m,499.693837877,767.327461205,767.327461200,reachable,pass
+2025-R8_C26-r4002-c6992,halasuru,closest to 800 m,1899.410951316,2281.118775432,2281.118775430,reachable,pass
+2025-R8_C26-r4002-c6992,indiranagar,closest to 800 m,518.059097089,767.327461205,767.327461200,reachable,pass
+2025-R8_C26-r4002-c6992,swami-vivekananda-road,closest to 800 m,499.693837877,998.108091080,998.108091080,reachable,pass
+2025-R8_C26-r4000-c6975,all_stations,closest to 1200 m,697.993791585,1163.856269899,1163.856269900,reachable,pass
+2025-R8_C26-r4000-c6975,halasuru,closest to 1200 m,697.993791585,1163.856269899,1163.856269900,reachable,pass
+2025-R8_C26-r4000-c6975,indiranagar,closest to 1200 m,1399.369005885,1740.854214301,1740.854214300,reachable,pass
+2025-R8_C26-r4000-c6975,swami-vivekananda-road,closest to 1200 m,1980.016965935,2102.322598790,2102.322598790,reachable,pass
+2025-R8_C26-r4004-c6980,all_stations,highest population in reachability status,580.085522220,,,linked_no_route,pass
+2025-R8_C26-r4004-c6980,halasuru,highest population in reachability status,580.085522220,,,linked_no_route,pass
+2025-R8_C26-r4004-c6980,indiranagar,highest population in reachability status,847.359415110,,,linked_no_route,pass
+2025-R8_C26-r4004-c6980,swami-vivekananda-road,highest population in reachability status,1618.046615514,,,linked_no_route,pass
+2025-R8_C26-r4019-c6986,all_stations,highest population in reachability status,1329.350261663,,,not_linked,pass
+2025-R8_C26-r4019-c6986,halasuru,highest population in reachability status,1344.949279448,,,not_linked,pass
+2025-R8_C26-r4019-c6986,indiranagar,highest population in reachability status,1329.350261663,,,not_linked,pass
+2025-R8_C26-r4019-c6986,swami-vivekananda-road,highest population in reachability status,2288.269963960,,,not_linked,pass
+2025-R8_C26-r3989-c6993,all_stations,affected by connector removal at 800 m,606.203857272,708.190068222,708.190068220,reachable,pass
+2025-R8_C26-r3989-c6993,halasuru,affected by connector removal at 800 m,2744.347668958,3120.372169376,3120.372169380,reachable,pass
+2025-R8_C26-r3989-c6993,indiranagar,affected by connector removal at 800 m,1655.155313527,2057.085045539,2057.085045540,reachable,pass
+2025-R8_C26-r3989-c6993,swami-vivekananda-road,affected by connector removal at 800 m,606.203857272,708.190068222,708.190068220,reachable,pass
+2025-R8_C26-r3990-c6994,all_stations,affected by connector removal at 800 m,547.663864440,746.810138207,746.810138210,reachable,pass
+2025-R8_C26-r3990-c6994,halasuru,affected by connector removal at 800 m,2764.729005930,3158.992239361,3158.992239360,reachable,pass
+2025-R8_C26-r3990-c6994,indiranagar,affected by connector removal at 800 m,1622.063078683,2095.705115523,2095.705115520,reachable,pass
+2025-R8_C26-r3990-c6994,swami-vivekananda-road,affected by connector removal at 800 m,547.663864440,746.810138207,746.810138210,reachable,pass

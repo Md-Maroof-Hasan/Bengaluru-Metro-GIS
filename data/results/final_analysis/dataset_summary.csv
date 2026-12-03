@@ -1,0 +1,19 @@
+dataset,records,crs,geometry,source,reference,resolution_or_scale,purpose,limitation
+study area,1,EPSG:32643,MultiPolygon,OSM and T1 handoff,2026-11-27 OSM snapshot,vector,Study area,Geometric network model and mapped gates; field access unverified
+metro stations,3,EPSG:32643,Point,OSM and T1 handoff,2026-11-27 OSM snapshot,vector,Metro stations,Geometric network model and mapped gates; field access unverified
+mapped entrances,9,EPSG:32643,Point,OSM and T1 handoff,2026-11-27 OSM snapshot,vector,Mapped entrances,Geometric network model and mapped gates; field access unverified
+walking edges,27324,EPSG:32643,LineString,OSM and T1 handoff,2026-11-27 OSM snapshot,vector,Walking edges,Geometric network model and mapped gates; field access unverified
+walking nodes,11986,EPSG:32643,Point,OSM and T1 handoff,2026-11-27 OSM snapshot,vector,Walking nodes,Geometric network model and mapped gates; field access unverified
+population footprints,2313,EPSG:32643,MultiPolygon,JRC GHS-POP R2023A + model,2025 projection,100 m native cells,Population footprints,Projected population and representative origins
+clipped population cells,2313,EPSG:32643,MultiPolygon,JRC GHS-POP R2023A + model,2025 projection,100 m native cells,Clipped population cells,Projected population and representative origins
+representative population origins,2313,EPSG:32643,Point,JRC GHS-POP R2023A + model,2025 projection,100 m native cells,Representative population origins,Projected population and representative origins
+road sample origins,520,EPSG:32643,Point,OSM and T2 model,2026-11-27 OSM snapshot,250 m origin sampling grid,Road sample origins,Geometric network model and mapped gates; field access unverified
+sample routes,3,EPSG:32643,LineString,OSM and T2 model,2026-11-27 OSM snapshot,vector,Sample routes,Geometric network model and mapped gates; field access unverified
+reachable nodes,7473,EPSG:32643,Point,OSM and T2 model,2026-11-27 OSM snapshot,vector,Reachable nodes,Geometric network model and mapped gates; field access unverified
+reachable roads 800 m,3345,EPSG:32643,LineString,OSM and T2 model,2026-11-27 OSM snapshot,vector,Reachable roads 800 m,Geometric network model and mapped gates; field access unverified
+entrance buffers 800 m,3,EPSG:32643,MultiPolygon,OSM and T2 model,2026-11-27 OSM snapshot,vector,Entrance buffers 800 m,Geometric network model and mapped gates; field access unverified
+classified population 800 m,2313,EPSG:32643,MultiPolygon,JRC GHS-POP R2023A + model,2025 projection,100 m native cells,Classified population 800 m,Projected population and representative origins
+reachable roads 1200 m,5843,EPSG:32643,LineString,OSM and T2 model,2026-11-27 OSM snapshot,vector,Reachable roads 1200 m,Geometric network model and mapped gates; field access unverified
+entrance buffers 1200 m,3,EPSG:32643,MultiPolygon,OSM and T2 model,2026-11-27 OSM snapshot,vector,Entrance buffers 1200 m,Geometric network model and mapped gates; field access unverified
+classified population 1200 m,2313,EPSG:32643,MultiPolygon,JRC GHS-POP R2023A + model,2025 projection,100 m native cells,Classified population 1200 m,Projected population and representative origins
+native population raster window,4216,ESRI:54009,raster cells,GHS-POP R2023A,2025 projection,100 × 100 m,Source population counts,Modelled people per cell; NoData -200

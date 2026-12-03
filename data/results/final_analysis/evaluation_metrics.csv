@@ -1,0 +1,29 @@
+metric,weight,threshold_m,value,measures,interpretation
+overall agreement,cells,800,0.874081847,agreement,Both methods classify alike / evaluated total
+disagreement,cells,800,0.125918153,agreement,Methods classify differently / evaluated total
+Jaccard similarity,cells,800,0.554730983,agreement,Accessible by both / accessible by either among known classifications
+Euclidean-only share of known Euclidean-accessible,cells,800,0.445269017,agreement,Euclidean only / Euclidean-accessible with known links
+unknown link share of valid,cells,800,0.175961954,agreement,"Failed links / valid population or cells, including failed links"
+overall agreement,people,800,0.865616851,agreement,Both methods classify alike / evaluated total
+disagreement,people,800,0.134383149,agreement,Methods classify differently / evaluated total
+Jaccard similarity,people,800,0.645885936,agreement,Accessible by both / accessible by either among known classifications
+Euclidean-only share of known Euclidean-accessible,people,800,0.354114064,agreement,Euclidean only / Euclidean-accessible with known links
+unknown link share of valid,people,800,0.036828958,agreement,"Failed links / valid population or cells, including failed links"
+linkage success,people,800,0.963171042,model diagnostics,Linked / known population
+linked network reachability,people,800,0.905438744,model diagnostics,Routable / linked population
+study-area network reachability,people,800,0.872092378,model diagnostics,Routable / known population
+matched coverage reduction,people,800,0.356275322,agreement,"Difference / all matched Euclidean-covered population, including unlinked cases"
+overall agreement,cells,1200,0.788037775,agreement,Both methods classify alike / evaluated total
+disagreement,cells,1200,0.211962225,agreement,Methods classify differently / evaluated total
+Jaccard similarity,cells,1200,0.561346363,agreement,Accessible by both / accessible by either among known classifications
+Euclidean-only share of known Euclidean-accessible,cells,1200,0.438653637,agreement,Euclidean only / Euclidean-accessible with known links
+unknown link share of valid,cells,1200,0.175961954,agreement,"Failed links / valid population or cells, including failed links"
+overall agreement,people,1200,0.859404088,agreement,Both methods classify alike / evaluated total
+disagreement,people,1200,0.140595912,agreement,Methods classify differently / evaluated total
+Jaccard similarity,people,1200,0.756095388,agreement,Accessible by both / accessible by either among known classifications
+Euclidean-only share of known Euclidean-accessible,people,1200,0.243904612,agreement,Euclidean only / Euclidean-accessible with known links
+unknown link share of valid,people,1200,0.036828958,agreement,"Failed links / valid population or cells, including failed links"
+linkage success,people,1200,0.963171042,model diagnostics,Linked / known population
+linked network reachability,people,1200,0.905438744,model diagnostics,Routable / linked population
+study-area network reachability,people,1200,0.872092378,model diagnostics,Routable / known population
+matched coverage reduction,people,1200,0.254989042,agreement,"Difference / all matched Euclidean-covered population, including unlinked cases"

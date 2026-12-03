@@ -1,6 +1,6 @@
-# Bengaluru Metro GIS data preparation
+# Bengaluru Metro last-mile accessibility and population coverage
 
-This is Teammate 1’s module for **GIS-Based Assessment of Bengaluru Metro Last-Mile Accessibility and Population Coverage**. It finds metro station locations and mapped entrances, prepares OpenStreetMap walking links, and exports QGIS layers with a preview map and quality report. The default selection is Indiranagar, Halasuru, and Swami Vivekananda Road, with a 2,000 m buffer around each station.
+This GIS study follows four stages: acquire and validate the pedestrian network and metro entrance data, measure directed walking and straight-line accessibility, estimate population coverage, and integrate the results with model agreement, sensitivity and field-review priorities. The sample covers three Purple Line stations and the union of their 2 km buffers.
 
 ## Teammate 1 · Data preparation and handoff
 
@@ -32,6 +32,17 @@ python -m src.population.run_analysis --offline --cache-dir ./ghsl-cache --resul
 Use `--population-raster`, `--population-year`, and `--population-units` for local inputs. Use `--input-dir` for an alternative T1 handoff, `--teammate2-dir` for matching T2 results, and `--max-link-m` to change the 100 m baseline link limit. Sensitivity runs by default. Use `--no-sensitivity` to skip it. The command requires fresh output paths or explicit `--overwrite` when results already exist. See `python -m src.population.run_analysis --help` for details.
 
 The baseline estimates **432,704** people in the study area and modelled walking coverage of **23.61%** at 800 m and **41.98%** at 1,200 m. The results depend on representative points, assumed origin links, a clipped walking network and three provisional entrance connections. Confirm current gate access and local walking links before treating modelled access as verified. [Results](data/results/population/) · [Maps](outputs/population/) · [Methodology](documentation/teammate3_methodology.md) · [Validation](documentation/teammate3_validation.md) · [Teammate 4 handoff](documentation/teammate3_handoff.md) · [Colab notebook](https://colab.research.google.com/github/Md-Maroof-Hasan/Bengaluru-Metro-GIS/blob/feature/teammate3-population-coverage/notebooks/03_Population_Coverage.ipynb)
+
+## Teammate 4 · Final integrated analysis
+
+The final notebook recomputes the project indicators from the saved handoffs. It covers network structure, population coverage, agreement matrices, same-gate circuity, priority locations, and sensitivity to each provisional connector and to origin placement. The study estimates modelled walking coverage of 23.61% at 800 m and 41.98% at 1,200 m. Halasuru is particularly sensitive to one unverified connector.
+
+```bash
+python -m pytest -q
+python -m src.final_analysis.run_analysis --results-dir ./final-run/results --figures-dir ./final-run/figures
+```
+
+Start with the executed notebook or HTML report. For GIS review, open the relative-path QGIS project from a complete checkout. [Executed notebook](notebooks/04_Final_Integrated_Analysis.ipynb) · [Colab](https://colab.research.google.com/github/Md-Maroof-Hasan/Bengaluru-Metro-GIS/blob/feature/teammate4-final-analysis/notebooks/04_Final_Integrated_Analysis.ipynb) · [HTML report](outputs/final_analysis/Final_Integrated_Analysis.html) · [QGIS](qgis/) · [Final findings](documentation/final_project_findings.md) · [Validation](documentation/teammate4_validation.md) · [Viva](documentation/project_viva_questions.md)
 
 ## Install
 
