@@ -4,6 +4,7 @@ import argparse
 from importlib.metadata import version
 import json
 from pathlib import Path
+import sqlite3
 import sys
 
 import geopandas as gpd
@@ -129,6 +130,12 @@ def write_results(report, destination):
     for name, key in (("provisional_connectors", "connectors"), ("accessibility_gaps", "gap_layer"),
                       ("priority_gap_sites", "sites"), ("high_detour_routes", "detour_routes")):
         report[key].to_file(path, layer=name, driver="GPKG", engine="pyogrio")
+    # Finalize a portable GeoPackage before QGIS opens several layers together.
+    connection = sqlite3.connect(path)
+    try:
+        connection.execute("PRAGMA journal_mode=DELETE")
+    finally:
+        connection.close()
     known = report["quality"]["known_population"]
     combined = report["coverage"].loc[lambda d: d.station_id.eq(ALL_STATIONS)]
     summary = {
