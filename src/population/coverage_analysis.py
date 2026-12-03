@@ -46,7 +46,7 @@ def area_weighted_population(study_cells, zone):
 def classify_origins(rows, threshold):
     known = rows.population_status.eq("valid")
     euclidean = rows.straight_line_m.le(threshold)
-    network = rows[f"covered_{threshold}m"].fillna(False)
+    network = rows[f"covered_{threshold}m"].fillna(False).to_numpy(dtype=bool)
     categories = np.select(
         [~known, rows.mapping_status.ne("linked"), euclidean & network, euclidean, network],
         ["unknown_population", "network_link_unknown", "both", "euclidean_only", "network_only"],
