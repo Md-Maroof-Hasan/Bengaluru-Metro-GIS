@@ -2,13 +2,13 @@
 
 This is Teammate 1’s module for **GIS-Based Assessment of Bengaluru Metro Last-Mile Accessibility and Population Coverage**. It finds metro station locations and mapped entrances, prepares OpenStreetMap walking links, and exports QGIS layers with a preview map and quality report. The default selection is Indiranagar, Halasuru, and Swami Vivekananda Road, with a 2,000 m buffer around each station.
 
-## Teammate handoff
+## Teammate 1 · Data preparation and handoff
 
-The validated Purple Line handoff is ready to open in QGIS. It includes four GeoPackages, the walking GraphML, connectivity and gap reports, and the preserved original entrance layer. The nine nearest-station links are provisional and need confirmation before routing. [Open the handoff README](data/processed/README.md) · [Download the handoff ZIP](Bengaluru-Metro-GIS-T1-handoff.zip?raw=true)
+The current T1 archive is **Bengaluru-Metro-GIS-T1-handoff-v2.zip**. It contains the linked stations and entrances, the snapped walking graph, and the processed layers. The three-station sample has 9 entrances, 11,986 snapped graph nodes, and 27,324 directed edges in EPSG:32643. Named OSM stop-area relations support all nine station associations. The entrances and the three provisional connections still need current pedestrian-access checks. [T1 v2 ZIP](Bengaluru-Metro-GIS-T1-handoff-v2.zip?raw=true) · [Handoff and evidence](data/processed/README.md) · [T1 notebook](https://colab.research.google.com/github/Md-Maroof-Hasan/Bengaluru-Metro-GIS/blob/main/notebooks/01_Data_Preparation.ipynb)
 
-## Teammate 2 walking accessibility
+## Teammate 2 · Walking accessibility
 
-Run `python -m src.accessibility.run_analysis` from the project root after installing the requirements. The module uses the committed Teammate 1 v2 network and produces 800 m and 1,200 m walking segments, straight-line buffers, comparison tables, and maps. The saved results retain the provisional entrance and manual-connector warnings. [Methodology and Teammate 3 handoff](documentation/teammate2_methodology.md) · [Colab notebook](https://colab.research.google.com/github/Md-Maroof-Hasan/Bengaluru-Metro-GIS/blob/main/notebooks/02_Walking_Accessibility.ipynb) · [GIS results](data/results/) · [Maps](outputs/accessibility/)
+The committed analysis uses the T1 v2 network. It exports 800 m and 1,200 m reachable road lines, Euclidean buffer polygons, sample routes, results tables, and four maps. The comparison distinguishes walking to the closest straight-line entrance from walking to any of the nine entrances. [T2 methodology and T3 handoff](documentation/teammate2_methodology.md) · [T2 notebook](https://colab.research.google.com/github/Md-Maroof-Hasan/Bengaluru-Metro-GIS/blob/main/notebooks/02_Walking_Accessibility.ipynb) · [Results](data/results/) · [Maps](outputs/accessibility/)
 
 ## Install
 
@@ -50,6 +50,17 @@ python -m src.prepare_data --mode sample --offline --osm-xml data/raw/downloaded
 
 A GitHub checkout includes the validated handoff and the raw sample snapshot. Use an explicit output root for new preparation runs. A new output root gives each run its own `data/processed`, `data/raw/downloaded_source_data`, and `outputs` folders. Use `--overwrite` to update those same files after a complete run, and close any GeoPackages open in QGIS if Windows has locked them. An incomplete overwrite attempt keeps the prior GIS files and marks that in the new CSV. The command exits with code 1 if station or walking-network data is incomplete. A first incomplete run saves the available layers and a quality report. Entrance data can be missing in a complete run, with details in the report.
 
+### Reproduce the curated v2 handoff
+
+The offline data preparation command above recreates the base GIS export. Replay the recorded station links and three provisional connectors from the preserved input files into a new folder. The replay also generates the T1 preview map and quality CSV.
+
+```bash
+python -m src.reproduce_handoff --output-root ./handoff-replayed
+python -m src.accessibility.run_analysis --input-dir ./handoff-replayed/data/processed --results-dir ./handoff-replayed/results --maps-dir ./handoff-replayed/maps
+```
+
+Run T2 against the committed v2 data with `python -m src.accessibility.run_analysis`. It writes to `data/results/` and `outputs/accessibility/`. The `--results-dir` and `--maps-dir` options let you compare a new run in isolation.
+
 ### Local inputs
 
 - For OpenCity, download a KML from its dataset page and pass `--stations-kml path/to/stations.kml`. The pipeline also discovers a file named `bengaluru_metro_stations.kml` in the output root’s `data/raw/downloaded_source_data` folder. A local station GeoPackage or GeoJSON can be supplied with `--stations-file`. Use a `station_name` or `name` column with a known CRS. [OpenCity Bengaluru Metro Stations](https://data.opencity.in/dataset/bengaluru-metro-stations)
@@ -82,8 +93,8 @@ The paths below are relative to the output root for a new run. For the curated t
 
 ## Data and tests
 
-The delivered sample uses an OpenStreetMap snapshot dated **2026-11-27**, retrieved from OpenStreetMap France on **2026-11-28**. It contains three station locations, nine entrance candidates, 11,980 walking nodes, and 27,312 directed edges. The network contains 129 weakly connected components. The largest has 10,825 nodes. See the [source record](documentation/data_sources.md) for attribution and reproducibility details.
+The delivered sample uses an OpenStreetMap snapshot dated **2026-11-27**, retrieved from OpenStreetMap France on **2026-11-28**. The unsnapped export contains 11,980 walking nodes and 27,312 directed edges across 129 weakly connected components. Its largest component has 10,825 nodes. See the [source record](documentation/data_sources.md) for attribution and reproducibility details.
 
-Run the automated tests with `python -m pytest -q`. Their temporary fixtures use synthetic names and coordinates. The delivered Bengaluru layers were also re-imported using GeoPandas and QGIS 3.40, and the GraphML reloaded with OSMnx and NetworkX.
+Run the automated tests with `python -m pytest -q`. The final audit passed all 22 tests in a clean Python 3.12 environment. It also executed both notebooks in local Jupyter and independently reproduced the real routing, service area and buffer results. The linked notebook pages open in Google Colab. Hosted runtime execution remains unverified. [Final audit and field-verification checklist](documentation/T1_T2_Final_Audit.md)
 
 Map and OSM data © OpenStreetMap contributors, available under the Open Database License. [OpenStreetMap attribution and license](https://www.openstreetmap.org/copyright)
