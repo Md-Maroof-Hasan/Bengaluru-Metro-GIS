@@ -10,6 +10,29 @@ The current T1 archive is **Bengaluru-Metro-GIS-T1-handoff-v2.zip**. It contains
 
 The committed analysis uses the T1 v2 network. It exports 800 m and 1,200 m reachable road lines, Euclidean buffer polygons, sample routes, results tables, and four maps. The comparison distinguishes walking to the closest straight-line entrance from walking to any of the nine entrances. [T2 methodology and T3 handoff](documentation/teammate2_methodology.md) · [T2 notebook](https://colab.research.google.com/github/Md-Maroof-Hasan/Bengaluru-Metro-GIS/blob/main/notebooks/02_Walking_Accessibility.ipynb) · [Results](data/results/) · [Maps](outputs/accessibility/)
 
+## Teammate 3 · Population coverage
+
+Teammate 3 estimates 2025 population near the nine mapped entrances for the same three stations. It reports area-weighted straight-line coverage and compares straight-line and modelled walking distances for matched population-cell origins at 800 m and 1,200 m. A lossless 100 m window from the European Commission JRC GHS-POP R2023A V1.0 raster is included for offline use. The product is a population projection. [Source and cache](data/raw/population/) · [Official product](https://human-settlement.emergency.copernicus.eu/ghs_pop2023.php)
+
+After installing the dependencies below, verify the checked-in raster, then run into fresh output directories.
+
+```bash
+python -m src.population.download_population --offline
+python -m src.population.run_analysis --offline --results-dir ./population-run/results --maps-dir ./population-run/maps
+python -m pytest -q
+```
+
+To obtain a fresh copy from the official JRC tile, pass a new cache directory.
+
+```bash
+python -m src.population.download_population --cache-dir ./ghsl-cache
+python -m src.population.run_analysis --offline --cache-dir ./ghsl-cache --results-dir ./population-run-fresh/results --maps-dir ./population-run-fresh/maps
+```
+
+Use `--population-raster`, `--population-year`, and `--population-units` for local inputs. Use `--input-dir` for an alternative T1 handoff, `--teammate2-dir` for matching T2 results, and `--max-link-m` to change the 100 m baseline link limit. Sensitivity runs by default. Use `--no-sensitivity` to skip it. The command requires fresh output paths or explicit `--overwrite` when results already exist. See `python -m src.population.run_analysis --help` for details.
+
+The baseline estimates **432,704** people in the study area and modelled walking coverage of **23.61%** at 800 m and **41.98%** at 1,200 m. The results depend on representative points, assumed origin links, a clipped walking network and three provisional entrance connections. Confirm current gate access and local walking links before treating modelled access as verified. [Results](data/results/population/) · [Maps](outputs/population/) · [Methodology](documentation/teammate3_methodology.md) · [Validation](documentation/teammate3_validation.md) · [Teammate 4 handoff](documentation/teammate3_handoff.md) · [Colab notebook](https://colab.research.google.com/github/Md-Maroof-Hasan/Bengaluru-Metro-GIS/blob/feature/teammate3-population-coverage/notebooks/03_Population_Coverage.ipynb)
+
 ## Install
 
 Use 64-bit Python 3.11 or 3.12. The module was tested with Python 3.12 and OSMnx 2.1.2. Install QGIS separately to view the exported layers. Run the commands below from the `Bengaluru-Metro-GIS` folder.
