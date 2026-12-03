@@ -66,7 +66,9 @@ def compare_origins(study, grid_m=250):
             "route_status": ("unreachable" if network is None else "zero_straight_line" if straight <= 1e-8 else "ok"),
             "component_id": tags["component_id"], "origin_x": point.x, "origin_y": point.y,
             "nearest_walking_entrance_id": best_entrance, "nearest_walking_station_id": best_station,
-            "nearest_walking_m": best, "entrance_verification_status": entrance.verification_status,
+            "nearest_walking_m": best,
+            "nearest_walking_status": "reachable" if best is not None else "unreachable",
+            "entrance_verification_status": entrance.verification_status,
             "feature_review_flag": entrance.review_flag, "feature_review_reason": entrance.review_reason,
             "geometry": point,
         })
@@ -74,7 +76,8 @@ def compare_origins(study, grid_m=250):
     points = frame(data.to_dict("records"), {
         **ROUTE_FIELDS_FOR_ORIGINS, "component_id": "int64",
         "nearest_walking_entrance_id": "string", "nearest_walking_station_id": "string",
-        "nearest_walking_m": "float64", "entrance_verification_status": "string",
+        "nearest_walking_m": "float64", "nearest_walking_status": "string",
+        "entrance_verification_status": "string",
         "feature_review_flag": "string", "feature_review_reason": "string",
     })
 
@@ -110,9 +113,13 @@ def summarize_comparison(comparison):
     rows = []
     for station_id, group in [("all_stations", comparison), *comparison.groupby("station_id", sort=True)]:
         reached = group.loc[group.network_m.notna()]
+        reaches_any = group.nearest_walking_m.notna()
         row = {
             "station_id": station_id, "origin_count": len(group), "reachable_count": len(reached),
             "unreachable_count": len(group) - len(reached),
+            "reachable_to_any_entrance_count": int(reaches_any.sum()),
+            "unreachable_to_any_entrance_count": int((~reaches_any).sum()),
+            "alternate_only_count": int((group.network_m.isna() & reaches_any).sum()),
             "mean_difference_m": reached.difference_m.mean(), "median_difference_m": reached.difference_m.median(),
             "mean_circuity_ratio": reached.circuity_ratio.mean(), "median_circuity_ratio": reached.circuity_ratio.median(),
         }

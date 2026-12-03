@@ -11,7 +11,7 @@ import pytest
 from shapely.geometry import LineString, Point
 
 from src.accessibility.buffers import entrance_buffers
-from src.accessibility.comparison import compare_origins
+from src.accessibility.comparison import compare_origins, summarize_comparison
 from src.accessibility.load_network import validate_entrance_links, validate_graph
 from src.accessibility.run_analysis import write_layer
 from src.accessibility.service_areas import directed_geometries, reachable_segments, unique_road_length
@@ -97,6 +97,10 @@ def test_comparison_keeps_the_same_entrance_when_a_different_one_is_reachable():
     assert origin.entrance_id == "gate-2" and origin.route_status == "unreachable"
     assert pd.isna(origin.network_m) and pd.isna(origin.circuity_ratio)
     assert origin.nearest_walking_entrance_id == "gate-3" and origin.nearest_walking_m == 200
+    assert origin.nearest_walking_status == "reachable"
+    total = summarize_comparison(comparison).iloc[0]
+    assert total.unreachable_count == 1 and total.unreachable_to_any_entrance_count == 0
+    assert total.alternate_only_count == 1
 
 
 def test_reachable_portion_is_a_suffix_and_nested_by_threshold():
