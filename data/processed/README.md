@@ -17,7 +17,7 @@ Set the project CRS to EPSG:32643. Load the study area, station and linked entra
 
 ## Entrance assignments
 
-Each entrance was assigned to the station with the smallest straight-line distance in EPSG:32643. The linked layer has 3 entrances for Indiranagar, 1 for Halasuru, and 5 for SV Road. Distances range from 25.39 to 100.61 m. The rule sets `approx=yes` above 150 m, so all nine have `approx=no`. **All nine assignments remain proximity estimates and carry `verification_status=needs_review`.** Check the gate locations and station names against OpenStreetMap before using the links. [OpenStreetMap sample area](https://www.openstreetmap.org/#map=16/12.978/77.636)
+Each entrance was assigned to the station with the smallest straight-line distance in EPSG:32643. The linked layer has 3 entrances for Indiranagar, 1 for Halasuru, and 5 for SV Road. Distances range from 25.39 to 100.61 m. The rule sets `approx=yes` above 150 m, so all nine have `approx=no`. The historical `verification_status=needs_review` field records how the links were created. The subsequent source audit gives all nine a separate `source_confirmed_station_association` rating because their OSM stop-area relations contain both the gate and the corresponding station. **Current physical access is unverified for all nine.** [Entrance evidence](entrance_evidence_review.csv)
 
 ## Original connectivity and known gaps
 
@@ -54,7 +54,7 @@ All nine entrance OSM node IDs are now graph nodes in component 1. The component
 ### Remaining manual review
 
 - Verify public pedestrian access, gates, and levels along the three geometric connectors before relying on them as walkable links. A zero after-gap shows graph attachment.
-- Check **E: 80 Feet Road** (`node/3370456528`) against station signage or OSM. It is assigned to Swami Vivekananda Road at **100.61 m**, the only distance above 75 m. No alternative falls within 1.3 times its assigned station distance for any of the nine entrances. The existing proximity assignments remain provisional. [OSM entrance node](https://www.openstreetmap.org/node/3370456528)
+- Check current signage and access for **E: 80 Feet Road** (`node/3370456528`). It is 100.61 m from the SV Road station point, so it retains its distance flag. OSM relation 9479560 and the CSTEP access survey support the station association. [OSM stop area](https://www.openstreetmap.org/relation/9479560) · [CSTEP access survey](https://web.cstep.in/drupal/sites/default/files/2020-06/2_Infrastructure_Integration_KEA_Addressed.pdf#page=44)
 - The Halasuru search found the known entrance `node/3820147040` at 50.15 m and the subway station marker `node/6400857552` at 0.00 m. Within 200 m in the 2026-11-27 snapshot, **no additional entrance mapped in OSM**. Check a station plan or field observations for any other public gates. [OSM entrance node](https://www.openstreetmap.org/node/3820147040) · [OSM station marker](https://www.openstreetmap.org/node/6400857552)
 
 ## Reports
@@ -62,3 +62,9 @@ All nine entrance OSM node IDs are now graph nodes in component 1. The component
 - [entrance_network_connectivity.csv](entrance_network_connectivity.csv) has all nine entrance IDs, linked station IDs, nearest edge IDs and distances, `component_id`, `off_largest_component`, and `needs_connection_review`. The graph-node columns identify a mapped entrance node when present in the walking graph.
 - [entrance_gaps.csv](entrance_gaps.csv) lists flagged entrances, `review_reason`, `largest_component_edge_id`, and `gap_from_entrance_m`.
 - [validation_report.md](validation_report.md) records the CRS, geometry, duplicate, and key checks. [field_blank_counts.csv](field_blank_counts.csv) lists every attribute field and its blank count.
+
+## Audit evidence and replay
+
+- [Entrance evidence](entrance_evidence_review.csv) records the snapshot positions, gate tags, station and gate relation memberships, and current-access questions.
+- [Manual connector evidence](manual_connector_evidence_review.csv) records each target OSM way and mapped level context. The projected SV Road connectors intersect elevated rail lines in plan view. Verify actual levels, footpaths, barriers and gate landings in person.
+- Use [the v2 archive](../../Bengaluru-Metro-GIS-T1-handoff-v2.zip?raw=true) for the latest geographic files. The repo also includes a deterministic replay command that saves the v2 data, a preview PNG, and a quality CSV to a new folder. [Reproduction commands](../../README.md#reproduce-the-curated-v2-handoff)

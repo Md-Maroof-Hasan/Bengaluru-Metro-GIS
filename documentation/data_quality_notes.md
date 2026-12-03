@@ -1,12 +1,14 @@
 # Data quality and manual review
 
+The final evidence review confirms the station associations in OSM stop-area relations. The original proximity-assignment flags remain part of the handoff history. Three geometric links remain provisional, and the current pedestrian access of all nine entrances needs field verification. The guidance below also applies to fresh collection runs where named evidence may be missing. [Audit and field checklist](T1_T2_Final_Audit.md) · [Entrance evidence](../data/processed/entrance_evidence_review.csv) · [Connector evidence](../data/processed/manual_connector_evidence_review.csv)
+
 Use `outputs/data_quality_report.csv` with the processed layers in QGIS. A `complete` run has a valid location for every requested station and a walking graph for the study area. Review items still apply. A `partial` run could prepare some data and a `blocked` run could not build a study area. A failure during an overwrite attempt can leave the previous GIS files in place, which is recorded as `existing_outputs_retained`.
 
 ## Stations and entrances
 
 - Station matching uses case-normalized names and configured aliases. Nearby duplicate matches within 150 m are collapsed. The largest separation among candidates is checked, and more widely separated matches are withheld for manual resolution. When a station is mapped as a footprint, a representative point can be used. Corridor is blank where the source lacks a suitable value or available records disagree.
 - `source_verified` means an explicit entrance tag or a supplied entrance point, a source name that identifies one station, and a location within the 350 m association radius. It describes source evidence and can still benefit from an access check. A `needs_review` point has a blank `station_id` and lists nearby or named candidates. Review public access and the station association against a station plan, recent imagery, or field observations.
-- All nine entrance candidates in the delivered example require association review. Their OSM labels, when present, describe gates or nearby landmarks without naming the station. The preview displays the three station points and any source-verified entrances available in a run. Open the entrance GeoPackage in QGIS to see the nine candidate locations.
+- The first export flagged all nine candidates because their individual OSM node labels lacked station names. The related stop areas supply station-association evidence in the later review. The base preview shows station points and any entrances verified during the run. The replay preview also shows the provisional entrances and connectors.
 - `nearest_edge_m` measures from the entrance to eligible surface walking-line geometry in EPSG:32643. The check excludes marked bridges, tunnels, indoor or non-ground ways, and conditionally accessible links. A distance above 75 m or a missing eligible edge triggers review. A small distance alone gives no evidence of public access or a connection at the same level. Enable the `walking_edges` layer and locate the reported `nearest_edge_id` to inspect the match.
 
 ## Walking network
