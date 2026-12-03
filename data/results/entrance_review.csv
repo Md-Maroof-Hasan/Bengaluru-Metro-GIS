@@ -1,0 +1,10 @@
+entrance_id,station_id,verification_status,manual_connector_added,review_flag,review_reason,entrance_links,connector_access
+entrance-node-12136946731,swami-vivekananda-road,needs_review,no,no,,provisional,unverified
+entrance-node-12329959736,swami-vivekananda-road,needs_review,yes,no,,provisional,unverified
+entrance-node-3369890774,indiranagar,needs_review,no,no,,provisional,unverified
+entrance-node-3369890781,indiranagar,needs_review,no,no,,provisional,unverified
+entrance-node-3370456528,swami-vivekananda-road,needs_review,no,yes,assigned_distance_over_75_m|E_80_Feet_Road_manual_review,provisional,unverified
+entrance-node-3370456530,swami-vivekananda-road,needs_review,no,no,,provisional,unverified
+entrance-node-3370456537,swami-vivekananda-road,needs_review,yes,no,,provisional,unverified
+entrance-node-3820147040,halasuru,needs_review,yes,no,,provisional,unverified
+entrance-node-9950846471,indiranagar,needs_review,no,no,,provisional,unverified

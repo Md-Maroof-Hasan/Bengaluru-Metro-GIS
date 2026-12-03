@@ -6,6 +6,10 @@ This is Teammate 1’s module for **GIS-Based Assessment of Bengaluru Metro Last
 
 The validated Purple Line handoff is ready to open in QGIS. It includes four GeoPackages, the walking GraphML, connectivity and gap reports, and the preserved original entrance layer. The nine nearest-station links are provisional and need confirmation before routing. [Open the handoff README](data/processed/README.md) · [Download the handoff ZIP](Bengaluru-Metro-GIS-T1-handoff.zip?raw=true)
 
+## Teammate 2 walking accessibility
+
+Run `python -m src.accessibility.run_analysis` from the project root after installing the requirements. The module uses the committed Teammate 1 v2 network and produces 800 m and 1,200 m walking segments, straight-line buffers, comparison tables, and maps. The saved results retain the provisional entrance and manual-connector warnings. [Methodology and Teammate 3 handoff](documentation/teammate2_methodology.md) · [Colab notebook](https://colab.research.google.com/github/Md-Maroof-Hasan/Bengaluru-Metro-GIS/blob/main/notebooks/02_Walking_Accessibility.ipynb) · [GIS results](data/results/) · [Maps](outputs/accessibility/)
+
 ## Install
 
 Use 64-bit Python 3.11 or 3.12. The module was tested with Python 3.12 and OSMnx 2.1.2. Install QGIS separately to view the exported layers. Run the commands below from the `Bengaluru-Metro-GIS` folder.

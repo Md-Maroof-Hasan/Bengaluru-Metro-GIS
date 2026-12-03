@@ -1,0 +1,9 @@
+station_id,threshold_m,reachable_nodes,road_segments,partial_segments,unique_road_length_m,entrance_links,connector_access
+halasuru,800,1147,1428,77,38597.599,provisional,unverified
+halasuru,1200,2160,2615,101,71117.736,provisional,unverified
+indiranagar,800,963,1235,71,41249.926,provisional,unverified
+indiranagar,1200,1670,2099,87,71975.118,provisional,unverified
+swami-vivekananda-road,800,581,682,40,19298.747,provisional,unverified
+swami-vivekananda-road,1200,952,1129,49,36018.935,provisional,unverified
+all_stations,800,2653,,,98650.905,provisional,unverified
+all_stations,1200,4024,,,148527.906,provisional,unverified
