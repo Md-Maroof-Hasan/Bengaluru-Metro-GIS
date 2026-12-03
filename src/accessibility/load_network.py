@@ -13,9 +13,9 @@ from pyproj.exceptions import CRSError
 from shapely.geometry import Point
 
 from src.validation import PROJECTED_CRS, validate_layer
-from src.walking_network import load_walk_graph
+from src.walking_network import load_walk_graph, validate_manual_connectors
 
-from . import DISTANCE_WEIGHT, MANUAL_CONNECTOR_SOURCE
+from . import DISTANCE_WEIGHT
 
 COORDINATE_TOLERANCE_M = 0.01
 
@@ -61,6 +61,8 @@ def validate_graph(graph):
         points[node] = Point(x, y)
     for u, v, key, values in graph.edges(keys=True, data=True):
         edge = f"{u}:{v}:{key}"
+        if values.get("edge_id") != edge:
+            raise ValueError(f"GraphML edge {edge} has an inconsistent edge_id.")
         weight = values.get(DISTANCE_WEIGHT)
         line = values.get("geometry")
         if not isinstance(weight, (int, float)) or not isfinite(weight) or weight <= 0:
@@ -109,12 +111,8 @@ def validate_entrance_links(stations, entrances, graph, points, components, link
     joined = joined.merge(
         review[["entrance_id", "review_flag", "review_reason"]], on="entrance_id", validate="one_to_one"
     )
-    manual_ids = {
-        tags.get("entrance_id") for _, _, tags in graph.edges(data=True)
-        if tags.get("source") == MANUAL_CONNECTOR_SOURCE
-    }
-    if manual_ids != set(joined.loc[joined.manual_connector_added == "yes", "entrance_id"]):
-        raise ValueError("Manual connector entrance IDs disagree with the snapped connectivity report.")
+    if not joined.manual_connector_added.isin(["yes", "no"]).all():
+        raise ValueError("Snapped connectivity report must mark manual_connector_added as yes or no.")
 
     for item in joined.itertuples():
         node = item.graph_node_id
@@ -130,6 +128,8 @@ def validate_entrance_links(stations, entrances, graph, points, components, link
             expected = "no" if components[item.component_id] == max(components.values()) else "yes"
             if item.off_largest_component != expected:
                 raise ValueError(f"{item.entrance_id} has an inconsistent largest-component flag.")
+    manual = joined.loc[joined.manual_connector_added == "yes"].set_index("entrance_id")
+    validate_manual_connectors(graph, manual.graph_node_id.to_dict())
     return joined
 
 

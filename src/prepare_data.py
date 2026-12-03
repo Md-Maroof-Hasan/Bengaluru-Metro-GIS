@@ -219,7 +219,7 @@ def write_gpkg(layer, path, name, geometry_type):
     pyogrio.write_dataframe(layer, path, layer=name, driver="GPKG", geometry_type=geometry_type)
 
 
-def preview_map(path, study_area, stations, entrances, edges, partial):
+def preview_map(path, study_area, stations, entrances, edges, partial, *, show_handoff=False):
     from matplotlib.backends.backend_agg import FigureCanvasAgg
     from matplotlib.figure import Figure
     from matplotlib.lines import Line2D
@@ -241,6 +241,15 @@ def preview_map(path, study_area, stations, entrances, edges, partial):
     if not verified.empty:
         verified.plot(ax=axis, color="#006e68", marker="^", markersize=27, zorder=3)
         legend.append(Line2D([], [], color="#006e68", marker="^", linestyle="none", label="Source-verified entrances"))
+    if show_handoff:
+        provisional = entrances.loc[entrances.verification_status != "source_verified"]
+        if not provisional.empty:
+            provisional.plot(ax=axis, color="#bd5a2c", marker="^", markersize=42, zorder=6)
+            legend.append(Line2D([], [], color="#bd5a2c", marker="^", linestyle="none", label="Provisional gate"))
+        connectors = edges.loc[edges.source == "manual_snap"]
+        if not connectors.empty:
+            connectors.plot(ax=axis, color="#a51f58", linewidth=2.2, zorder=7)
+            legend.append(Line2D([], [], color="#a51f58", label="Provisional connector"))
     west, south, east, north = study_area.total_bounds
     margin = 0.04 * max(east - west, north - south)
     axis.set(xlim=(west - margin, east + margin), ylim=(south - margin, north + margin),
