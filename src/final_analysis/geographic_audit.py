@@ -114,7 +114,8 @@ def entrance_audit(root, inputs):
 def extent_summary(graph, inputs, label, scope, destinations):
     reachable = distances_to_entrances(graph, destinations)
     population = inputs.combined
-    walk = population.node_id.map(pd.Series(reachable, dtype="float64")) + population.origin_snap_offset_m
+    on_network = population.node_id.map(reachable).astype("float64")
+    walk = on_network + population.origin_snap_offset_m
     road = inputs.roads.origin_id.map(reachable)
     groups = list(nx.weakly_connected_components(graph))
     largest = max(groups, key=len)

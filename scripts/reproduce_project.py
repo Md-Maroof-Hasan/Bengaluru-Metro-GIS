@@ -9,11 +9,12 @@ import sys
 from src.accessibility.run_analysis import run_analysis as walking_analysis
 from src.final_analysis import ROOT
 from src.final_analysis.completion_figures import write_completion_results
-from src.final_analysis.geographic_audit import SNAPSHOT
+from src.final_analysis.geographic_audit import SNAPSHOT, validate_extension
 from src.final_analysis.run_analysis import analyze, write_results
 from src.final_analysis.visualization import export_figures
 from src.population.run_analysis import options as population_options, run_analysis as population_analysis
 from src.reproduce_handoff import reproduce
+from src.walking_network import load_walk_graph
 
 
 def regenerate(root, output):
@@ -28,6 +29,13 @@ def regenerate(root, output):
         "--osm-xml", str(raw / "downloaded_source_data" / SNAPSHOT),
         "--output-root", str(output / "source_preparation"),
     ], cwd=root, check=True)
+    archived_graph = load_walk_graph(root / "data/processed/walking_network.graphml")
+    rebuilt_graph = load_walk_graph(output / "source_preparation/data/processed/walking_network.graphml")
+    if set(archived_graph.nodes) != set(rebuilt_graph.nodes) or set(archived_graph.edges(keys=True)) != set(
+        rebuilt_graph.edges(keys=True)
+    ):
+        raise ValueError("Offline preprocessing does not reproduce the original graph topology.")
+    validate_extension(archived_graph, rebuilt_graph)
     copytree(raw, output / "data/raw", ignore=lambda folder, files: {"osmnx_cache"}.intersection(files))
     copytree(root / "config", output / "config")
     for name in ("entrance_evidence_review.csv", "manual_connector_evidence_review.csv", "entrance_gaps.csv"):

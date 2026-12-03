@@ -7,7 +7,8 @@ from qgis.core import (
     Qgis, QgsApplication, QgsCategorizedSymbolRenderer, QgsCoordinateReferenceSystem,
     QgsLayoutExporter, QgsLayoutItemLabel, QgsLayoutItemLegend, QgsLayoutItemMap, QgsLayoutItemPage, QgsLayoutItemScaleBar,
     QgsLayoutPoint, QgsLayoutSize, QgsPrintLayout, QgsProject, QgsReferencedRectangle,
-    QgsRendererCategory, QgsSymbol, QgsVectorLayer,
+    QgsPalLayerSettings, QgsRendererCategory, QgsSymbol, QgsTextBufferSettings, QgsTextFormat,
+    QgsVectorLayer, QgsVectorLayerSimpleLabeling,
 )
 from qgis.PyQt.QtCore import Qt
 from qgis.PyQt.QtGui import QColor, QFont
@@ -65,15 +66,17 @@ def add_print_layout(project, title, extent, layers, scale_m, note):
     layout.setName(title)
     layout.pageCollection().page(0).setPageSize("A4", QgsLayoutItemPage.Landscape)
 
-    def label(text, x, y, size):
+    def label(text, x, y, size, width=None):
         item = QgsLayoutItemLabel(layout)
         item.setText(text)
         item.setFont(QFont("Sans Serif", size))
         layout.addLayoutItem(item)
         item.adjustSizeToText()
+        if width:
+            item.attemptResize(QgsLayoutSize(width, 13))
         item.attemptMove(QgsLayoutPoint(x, y))
 
-    label(title, 10, 5, 20)
+    label(title, 10, 5, 20, width=275)
     label(note, 10, 190, 9)
     label("EPSG:32643 · © OpenStreetMap contributors · 27 November 2026 snapshot", 10, 197, 8)
     frame = QgsLayoutItemMap(layout)
@@ -149,6 +152,20 @@ def main():
             elif name == "metro_stations":
                 layer.renderer().symbol().setColor(QColor("#543c74"))
                 layer.renderer().symbol().setSize(3.5)
+                labels = QgsPalLayerSettings()
+                labels.fieldName = "station_name"
+                text = QgsTextFormat()
+                text.setFont(QFont("Sans Serif"))
+                text.setSize(9)
+                text.setColor(QColor("#382c56"))
+                halo = QgsTextBufferSettings()
+                halo.setEnabled(True)
+                halo.setSize(0.8)
+                halo.setColor(QColor("white"))
+                text.setBuffer(halo)
+                labels.setFormat(text)
+                layer.setLabeling(QgsVectorLayerSimpleLabeling(labels))
+                layer.setLabelsEnabled(True)
             elif name in {"metro_entrances", "halasuru_endpoints"}:
                 layer.renderer().symbol().setColor(QColor("#c55b3f"))
                 layer.renderer().symbol().setSize(2.6)
