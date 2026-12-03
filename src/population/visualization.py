@@ -115,7 +115,7 @@ def map_panels(study, cells_by_threshold, zones, output, source_line):
         axis.set_title(f"Modelled {threshold:,} m walking coverage by population cell",
                        loc="left", color=INK, weight="bold", fontsize=16)
         axis.legend(handles=[*(Patch(facecolor=color, label=label) for label, color in palette.items()
-                               if label in status), STATION, ENTRANCE], loc="lower right", fontsize=8)
+                               if label in status), STATION, ENTRANCE, EXTENT], loc="lower right", fontsize=8)
         save(figure, output, f"network_population_coverage_{threshold}m.png", source_line,
              "Representative cell origins · assumed links and provisional entrance connectors")
 
@@ -167,8 +167,9 @@ def comparison_chart(metrics, study, output, source_line):
     axes[2].set_xticks(range(len(totals)), [f"{m:,} m" for m in totals.threshold_m])
     axes[2].set_ylabel("Estimated people")
     axes[2].set_title("Matched accessibility classes", color=INK)
-    for axis in (axes[0], axes[2]):
-        axis.legend(loc="upper center", bbox_to_anchor=(0.5, -0.19), fontsize=8)
+    for axis, centre in ((axes[0], 0.185), (axes[2], 0.84)):
+        handles, labels = axis.get_legend_handles_labels()
+        figure.legend(handles, labels, loc="lower center", bbox_to_anchor=(centre, 0.07), fontsize=8)
     figure.suptitle("Estimated population coverage at two thresholds", color=INK, weight="bold", fontsize=17)
     save(figure, output, "population_coverage_comparison.png", source_line,
          "Station estimates overlap. Combined estimates count each person-weight once.")
@@ -186,7 +187,8 @@ def sensitivity_chart(table, output, source_line):
         axis.set(xlabel="Maximum origin link (m)", ylabel="Known population covered (%)", title=f"{threshold:,} m walking")
         axis.set_xticks(sorted(values.link_limit_m.unique()))
         axis.grid(axis="y", color="#dce4e8")
-    axes[0].legend(loc="upper center", bbox_to_anchor=(0.55, -0.24), fontsize=8, ncol=2)
+    handles, labels = axes[0].get_legend_handles_labels()
+    figure.legend(handles, labels, loc="lower center", bbox_to_anchor=(0.5, 0.072), fontsize=8, ncol=2)
     figure.suptitle("Sensitivity to origin links and provisional connectors", weight="bold", color=INK, fontsize=16)
     save(figure, output, "sensitivity_comparison.png", source_line,
          "The conservative scenario removes the six provisional directed arcs and keeps the origin candidates fixed.")
