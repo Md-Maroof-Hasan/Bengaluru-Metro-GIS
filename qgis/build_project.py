@@ -5,10 +5,12 @@ from pathlib import Path
 
 from qgis.core import (
     Qgis, QgsApplication, QgsCategorizedSymbolRenderer, QgsCoordinateReferenceSystem,
-    QgsProject, QgsReferencedRectangle, QgsRendererCategory, QgsSymbol, QgsVectorLayer,
+    QgsLayoutExporter, QgsLayoutItemLabel, QgsLayoutItemLegend, QgsLayoutItemMap, QgsLayoutItemPage, QgsLayoutItemScaleBar,
+    QgsLayoutPoint, QgsLayoutSize, QgsPrintLayout, QgsProject, QgsReferencedRectangle,
+    QgsRendererCategory, QgsSymbol, QgsVectorLayer,
 )
 from qgis.PyQt.QtCore import Qt
-from qgis.PyQt.QtGui import QColor
+from qgis.PyQt.QtGui import QColor, QFont
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -41,6 +43,9 @@ LAYERS = {
         ("Modelled pedestrian connectors", "r/final_analysis/final_review.gpkg", "provisional_connectors"),
         ("800 m cells dependent on connectors", "r/final_analysis/final_review.gpkg", "accessibility_gaps"),
         ("High-detour route examples", "r/final_analysis/final_review.gpkg", "high_detour_routes"),
+        ("Halasuru endpoint coordinates", "r/final_analysis/geographic_audit.gpkg", "halasuru_endpoints"),
+        ("Halasuru archived sidewalk and rail", "r/final_analysis/geographic_audit.gpkg", "halasuru_osm_evidence"),
+        ("Halasuru provisional connector", "r/final_analysis/geographic_audit.gpkg", "halasuru_connector"),
     ],
 }
 
@@ -54,6 +59,57 @@ def categories(layer, field, colors):
     layer.setRenderer(QgsCategorizedSymbolRenderer(field, values))
 
 
+def add_print_layout(project, title, extent, layers, scale_m, note):
+    layout = QgsPrintLayout(project)
+    layout.initializeDefaults()
+    layout.setName(title)
+    layout.pageCollection().page(0).setPageSize("A4", QgsLayoutItemPage.Landscape)
+
+    def label(text, x, y, size):
+        item = QgsLayoutItemLabel(layout)
+        item.setText(text)
+        item.setFont(QFont("Sans Serif", size))
+        layout.addLayoutItem(item)
+        item.adjustSizeToText()
+        item.attemptMove(QgsLayoutPoint(x, y))
+
+    label(title, 10, 5, 20)
+    label(note, 10, 190, 9)
+    label("EPSG:32643 · © OpenStreetMap contributors · 27 November 2026 snapshot", 10, 197, 8)
+    frame = QgsLayoutItemMap(layout)
+    layout.addLayoutItem(frame)
+    frame.attemptMove(QgsLayoutPoint(10, 20))
+    frame.attemptResize(QgsLayoutSize(192, 165))
+    frame.setCrs(project.crs())
+    frame.setLayers(layers)
+    frame.setKeepLayerSet(True)
+    frame.zoomToExtent(extent)
+    frame.setFrameEnabled(True)
+    # Place the north marker after the map so its frame does not cover the label.
+    label("↑ N", 191, 23, 13)
+    key = QgsLayoutItemLegend(layout)
+    key.setTitle("Map layers")
+    key.setAutoUpdateModel(False)
+    collection = key.model().rootGroup()
+    collection.removeAllChildren()
+    for layer in layers:
+        collection.addLayer(layer)
+    layout.addLayoutItem(key)
+    key.attemptMove(QgsLayoutPoint(211, 30))
+    scale = QgsLayoutItemScaleBar(layout)
+    scale.setStyle("Single Box")
+    scale.setLinkedMap(frame)
+    scale.setUnits(Qgis.DistanceUnit.Meters)
+    scale.setUnitsPerSegment(scale_m)
+    scale.setNumberOfSegments(2)
+    scale.setNumberOfSegmentsLeft(0)
+    scale.setUnitLabel("m")
+    layout.addLayoutItem(scale)
+    scale.attemptMove(QgsLayoutPoint(211, 146))
+    project.layoutManager().addLayout(layout)
+    return layout
+
+
 def main():
     os.environ.setdefault("OGR_SQLITE_JOURNAL", "DELETE")
     app = QgsApplication([], False)
@@ -65,6 +121,7 @@ def main():
     location = ROOT / "qgis/Bengaluru_Metro_Accessibility.qgz"
     project.setFileName(str(location))
     area = None
+    by_name = {}
     active = {"T1 study area (2 km station buffers)", "Purple Line stations", "Mapped entrances", "Directed walking edges"}
     for group_name, items in LAYERS.items():
         group = project.layerTreeRoot().addGroup(group_name)
@@ -84,9 +141,17 @@ def main():
             elif name == "walking_edges":
                 layer.renderer().symbol().setColor(QColor("#8595a1"))
                 layer.renderer().symbol().setWidth(.16)
-            elif name == "provisional_connectors":
+            elif name in {"provisional_connectors", "halasuru_connector"}:
                 layer.renderer().symbol().setColor(QColor("#ac3d53"))
                 layer.renderer().symbol().setWidth(.9)
+            elif name == "halasuru_osm_evidence":
+                categories(layer, "kind", {"railway": "#b88923", "sidewalk": "#187962", "barrier": "#ae3952"})
+            elif name == "metro_stations":
+                layer.renderer().symbol().setColor(QColor("#543c74"))
+                layer.renderer().symbol().setSize(3.5)
+            elif name in {"metro_entrances", "halasuru_endpoints"}:
+                layer.renderer().symbol().setColor(QColor("#c55b3f"))
+                layer.renderer().symbol().setSize(2.6)
             elif label.startswith("Population agreement"):
                 categories(layer, "accessibility_class", {
                     "both": "#137d73", "euclidean_only": "#ebaa51", "network_only": "#8755a4",
@@ -100,15 +165,36 @@ def main():
                 categories(layer, "gap", {"euclidean_only": "#df983c", "disconnected_component": "#594ba2",
                                           "failed_network_link": "#c45164", "reachable_beyond_threshold": "#a3b4bc",
                                           "connector_dependent": "#137d73", "network_only_review": "#ba78ca"})
+            by_name[label] = layer
             project.addMapLayer(layer, False)
             group.addLayer(layer).setItemVisibilityChecked(label in active)
     project.viewSettings().setDefaultViewExtent(QgsReferencedRectangle(area, project.crs()))
+    overview = ["Purple Line stations", "Mapped entrances", "T1 study area (2 km station buffers)", "Directed walking edges"]
+    add_print_layout(project, "Study area and mapped metro gates", area, [by_name[name] for name in overview], 500,
+                     "Three Purple Line stations · mapped gates and directed pedestrian network")
+    close = ["Halasuru endpoint coordinates", "Halasuru provisional connector",
+             "Halasuru archived sidewalk and rail", "Directed walking edges"]
+    extent = by_name[close[0]].extent()
+    extent.grow(65)
+    add_print_layout(project, "Halasuru provisional connector evidence", extent,
+                     [by_name[name] for name in close], 25,
+                     "The mapped gate and sidewalk are 5.74 m apart. Current physical access is unverified.")
     if not project.write():
         raise RuntimeError("The QGIS project could not be saved.")
     project.clear()
     if not project.read(str(location)) or not all(layer.isValid() for layer in project.mapLayers().values()):
         raise RuntimeError("The QGIS project could not be reopened with all sources.")
-    print(f"Reopened {location.name} with {len(project.mapLayers())} valid layers across {len(LAYERS)} groups.")
+    layouts = project.layoutManager().printLayouts()
+    if len(layouts) != 2:
+        raise RuntimeError("Both print layouts must survive reopening.")
+    directory = os.environ.get("METRO_QGIS_LAYOUT_EXPORT")
+    if directory:
+        Path(directory).mkdir(parents=True, exist_ok=True)
+        for layout in layouts:
+            target = Path(directory) / (layout.name().lower().replace(" ", "_") + ".pdf")
+            if QgsLayoutExporter(layout).exportToPdf(str(target), QgsLayoutExporter.PdfExportSettings()) != QgsLayoutExporter.Success:
+                raise RuntimeError(f"Could not export {target}.")
+    print(f"Reopened {location.name}: {len(project.mapLayers())} valid layers, {len(LAYERS)} groups, {len(layouts)} print layouts.")
     project.clear()
 
 
